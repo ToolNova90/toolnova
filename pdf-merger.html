@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Merge multiple PDF files online for free with ToolNova. Combine PDF documents in your chosen order and download one file privately in your browser.">
+  <link rel="canonical" href="https://toolnova-ajl.pages.dev/pdf-merger.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free PDF Merger Online | ToolNova">
+  <meta property="og:description" content="Combine multiple PDF files into one document for free. Your files are processed locally in your browser.">
+  <meta property="og:url" content="https://toolnova-ajl.pages.dev/pdf-merger.html">
+  <meta property="og:site_name" content="ToolNova">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free PDF Merger Online | ToolNova">
+  <meta name="twitter:description" content="Merge PDF files into one document for free with private browser-based processing.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Free PDF Merger Online | ToolNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ToolNova PDF Merger",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free browser-based tool to combine multiple PDF files into one document without uploading them to a ToolNova server."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolnova-ajl.pages.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "PDF Merger", "item": "https://toolnova-ajl.pages.dev/pdf-merger.html" }
+    ]
+  }
+  </script>
+  <style>
+    .page-wrap{max-width:900px;margin:0 auto;padding:54px 22px 76px}
+    .breadcrumb{font-size:12px;color:var(--muted);margin:0 0 18px}
+    .breadcrumb a{color:#2563eb;text-decoration:none}
+    .page-intro{text-align:center;margin-bottom:30px}
+    .page-intro h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.8px;margin:12px 0}
+    .page-intro p{max-width:680px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.7}
+    .editor-panel{max-width:700px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #1e3a8a0c}
+    .upload-area{border:2px dashed #bfd0e5;border-radius:13px;background:#f8fbff;padding:30px 18px;text-align:center}
+    .upload-area strong{display:block;margin-bottom:7px}
+    .upload-area p{font-size:12px;color:var(--muted);margin:0 0 14px}
+    .upload-area input{max-width:100%;font:12px "DM Sans"}
+    .control-heading{font-size:12px;font-weight:700;color:#475569;margin:22px 0 10px}
+    .file-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+    .file-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px}
+    .file-name{min-width:0;overflow-wrap:anywhere;color:var(--ink);font-weight:600}
+    .file-size{flex:none;color:var(--muted);white-space:nowrap}
+    .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .button-row button{min-height:43px}
+    .page-copy{max-width:760px;margin:42px auto 0;color:#475569;font-size:14px;line-height:1.8}
+    .page-copy h2{color:var(--ink);font-size:22px;letter-spacing:-.5px;margin:28px 0 8px}
+    .page-copy h3{color:var(--ink);font-size:16px;margin:20px 0 5px}
+    .page-copy ul,.page-copy ol{padding-left:21px}
+    .notice{margin-top:14px;font-size:11px;color:#64748b;line-height:1.6}
+    .tool-status-error{color:#b42318}
+    .tool-status-success{color:#167647}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .file-count{font-size:12px;color:var(--muted);margin:12px 0 0}
+    @media(max-width:600px){.page-wrap{padding:40px 16px 55px}.editor-panel{padding:17px}.file-list li{align-items:flex-start}.file-size{font-size:11px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ToolNova home"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
+    <nav><a href="index.html#tools">All tools</a><a href="index.html#about">About</a></nav>
+    <a class="header-cta" href="index.html#tools">Explore tools <span>↗</span></a>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> / PDF Merger</div>
+    <section class="page-intro">
+      <div class="eyebrow">FREE ONLINE PDF TOOL</div>
+      <h1>PDF Merger</h1>
+      <p>Combine two or more PDF files into one document. Add your files, check their order, and download the merged PDF. Everything is processed locally in your browser.</p>
+    </section>
+
+    <section class="editor-panel" aria-label="PDF merger tool">
+      <div class="upload-area">
+        <strong>Choose PDF files to merge</strong>
+        <p>Select at least 2 PDF files · Maximum 50 MB per file</p>
+        <input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple aria-label="Choose two or more PDF files">
+      </div>
+
+      <div class="control-heading">Selected files</div>
+      <ol class="file-list" id="fileList" aria-label="Selected PDF files"></ol>
+      <p class="file-count" id="fileCount">No files selected.</p>
+
+      <div class="button-row">
+        <button class="secondary-button" id="clearButton" type="button" disabled>Clear files</button>
+        <button class="action-button" id="mergeButton" type="button" disabled>Merge PDFs</button>
+      </div>
+      <div id="status" class="notice" role="status" aria-live="polite">Select at least two PDF files to get started.</div>
+      <p class="notice">Privacy: your PDF files are processed locally in your browser. They are not uploaded to a ToolNova server. The merged document is created on your device.</p>
+    </section>
+
+    <article class="page-copy">
+      <h2>How to merge PDF files online</h2>
+      <ol>
+        <li>Select two or more PDF files from your device.</li>
+        <li>Check the selected file list. Files are combined in the order shown by your file picker.</li>
+        <li>Select Merge PDFs and wait while your browser combines the documents.</li>
+        <li>When the merge is complete, download your new PDF file.</li>
+      </ol>
+
+      <h2>Why use an online PDF merger?</h2>
+      <p>A PDF merger helps bring related documents together in one convenient file. You can combine notes, reports, forms or other PDF documents instead of keeping each document separate.</p>
+      <h3>Are the original PDF files changed?</h3>
+      <p>No. The tool reads your selected files and creates a separate merged PDF. Your original files remain unchanged on your device.</p>
+      <h3>Does the order of the PDF files matter?</h3>
+      <p>Yes. The documents are merged in the order provided by your file picker. Check the selected files before merging so the pages appear in the sequence you want.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Is this PDF merger free?</h3>
+      <p>Yes. ToolNova's PDF merger is free to use in your browser.</p>
+      <h3>How many PDF files can I merge?</h3>
+      <p>You must select at least two PDF files. The number you can combine may depend on your device's available memory and browser performance.</p>
+      <h3>Are my PDFs uploaded to a server?</h3>
+      <p>No. The merge operation runs locally in your browser. Your selected PDF files are not uploaded to a ToolNova processing server.</p>
+      <h3>Will merging reduce PDF quality?</h3>
+      <p>The tool copies the pages from the selected PDF documents into a new PDF. It does not intentionally convert the pages into images.</p>
+      <h3>Can I merge password-protected PDFs?</h3>
+      <p>Password-protected or restricted PDFs may not be supported. If a document cannot be opened by the browser-based PDF library, the tool will show an error.</p>
+      <h3>Can I use this tool on my phone?</h3>
+      <p>Yes. You can use the PDF merger in a modern mobile browser. Large documents may take longer to process and require more available memory.</p>
+      <h3>Can I extract or convert PDF pages too?</h3>
+      <p>Yes. Try the <a href="pdf-page-extractor.html">PDF Page Extractor</a> to extract pages, or use <a href="jpg-to-pdf.html">JPG to PDF</a> to create a PDF from images.</p>
+    </article>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
+    <span>© <span id="year"></span> ToolNova. Free tools for everyday tasks.</span>
+    <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const fileInput = document.getElementById("pdfFiles");
+    const fileList = document.getElementById("fileList");
+    const fileCount = document.getElementById("fileCount");
+    const clearButton = document.getElementById("clearButton");
+    const mergeButton = document.getElementById("mergeButton");
+    const statusBox = document.getElementById("status");
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+    const MAX_FILE_BYTES = 50 * 1024 * 1024;
+    let selectedFiles = [];
+    let isMerging = false;
+
+    function setStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.classList.remove("tool-status-error", "tool-status-success");
+      if (type === "error") statusBox.classList.add("tool-status-error");
+      if (type === "success") statusBox.classList.add("tool-status-success");
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / 1048576).toFixed(2) + " MB";
+    }
+
+    function updateControls() {
+      clearButton.disabled = selectedFiles.length === 0 || isMerging;
+      mergeButton.disabled = selectedFiles.length < 2 || isMerging;
+      fileInput.disabled = isMerging;
+      fileCount.textContent = selectedFiles.length
+        ? `${selectedFiles.length} PDF file${selectedFiles.length === 1 ? "" : "s"} selected.`
+        : "No files selected.";
+    }
+
+    function renderFileList() {
+      fileList.replaceChildren();
+      selectedFiles.forEach((file, index) => {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        const size = document.createElement("span");
+        name.className = "file-name";
+        size.className = "file-size";
+        name.textContent = `${index + 1}. ${file.name}`;
+        size.textContent = formatBytes(file.size);
+        item.append(name, size);
+        fileList.appendChild(item);
+      });
+      updateControls();
+    }
+
+    function clearFiles() {
+      selectedFiles = [];
+      fileInput.value = "";
+      renderFileList();
+      setStatus("Select at least two PDF files to get started.");
+    }
+
+    fileInput.addEventListener("change", () => {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) {
+        selectedFiles = [];
+        renderFileList();
+        setStatus("No files selected.");
+        return;
+      }
+
+      const invalidFile = files.find(file =>
+        file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")
+      );
+      if (invalidFile) {
+        fileInput.value = "";
+        selectedFiles = [];
+        renderFileList();
+        setStatus("Please select PDF files only.", "error");
+        return;
+      }
+
+      const oversizedFile = files.find(file => file.size > MAX_FILE_BYTES);
+      if (oversizedFile) {
+        fileInput.value = "";
+        selectedFiles = [];
+        renderFileList();
+        setStatus(`"${oversizedFile.name}" is larger than 50 MB. Please choose smaller files.`, "error");
+        return;
+      }
+
+      selectedFiles = files;
+      renderFileList();
+
+      if (selectedFiles.length < 2) {
+        setStatus("Please select at least two PDF files.", "error");
+      } else {
+        setStatus("Your files are ready. Check their order, then select Merge PDFs.", "success");
+      }
+    });
+
+    clearButton.addEventListener("click", clearFiles);
+
+    mergeButton.addEventListener("click", async () => {
+      if (isMerging) return;
+      if (selectedFiles.length < 2) {
+        setStatus("Please select at least two PDF files.", "error");
+        return;
+      }
+      if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+        setStatus("The PDF processing library could not load. Check your internet connection and refresh the page.", "error");
+        return;
+      }
+
+      isMerging = true;
+      updateControls();
+      setStatus("Merging your PDF files. Please wait...");
+
+      try {
+        const mergedPdf = await window.PDFLib.PDFDocument.create();
+
+        for (const file of selectedFiles) {
+          const bytes = await file.arrayBuffer();
+          const sourcePdf = await window.PDFLib.PDFDocument.load(bytes);
+          const pageIndices = sourcePdf.getPageIndices();
+          const copiedPages = await mergedPdf.copyPages(sourcePdf, pageIndices);
+          copiedPages.forEach(page => mergedPdf.addPage(page));
+        }
+
+        if (mergedPdf.getPageCount() === 0) {
+          throw new Error("No pages were found in the selected PDF files.");
+        }
+
+        const mergedBytes = await mergedPdf.save();
+        const blob = new Blob([mergedBytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "toolnova-merged.pdf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        setStatus(`Success! ${selectedFiles.length} PDF files were merged into one document (${mergedPdf.getPageCount()} pages). Your download should begin automatically.`, "success");
+      } catch (error) {
+        console.error("PDF merge error:", error);
+        setStatus("Could not merge these PDFs. One or more files may be damaged, encrypted or unsupported. Please try different PDF files.", "error");
+      } finally {
+        isMerging = false;
+        updateControls();
+      }
+    });
+  </script>
+</body>
+</html>
