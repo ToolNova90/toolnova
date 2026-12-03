@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert text to uppercase, lowercase, title case or sentence case with ToolNova's free online Case Converter. Fast, simple and private browser-based text conversion.">
+  <link rel="canonical" href="https://toolnova-ajl.pages.dev/case-converter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Case Converter — Free Online Text Case Tool | ToolNova">
+  <meta property="og:description" content="Convert text to uppercase, lowercase, title case or sentence case for free. Your text stays in your browser.">
+  <meta property="og:url" content="https://toolnova-ajl.pages.dev/case-converter.html">
+  <meta property="og:site_name" content="ToolNova">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Case Converter — ToolNova">
+  <meta name="twitter:description" content="Convert text to uppercase, lowercase, title case or sentence case for free.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Case Converter — Free Online Text Case Tool | ToolNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --blue:#2563eb; --ink:#111827; --muted:#64748b; --line:#e5e7eb; --surface:#f8fafc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"DM Sans",Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+    a { color:inherit; }
+    .topbar { min-height:72px; padding:14px max(22px,calc((100% - 1120px)/2)); display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:21px; font-weight:800; white-space:nowrap; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--blue); color:#fff; }
+    .brand-blue { color:var(--blue); }
+    nav { display:flex; gap:22px; flex-wrap:wrap; }
+    nav a { color:#475569; font-size:14px; font-weight:600; text-decoration:none; }
+    nav a:hover { color:var(--blue); }
+    .header-cta { padding:10px 15px; border-radius:10px; color:#fff; background:var(--blue); font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; }
+    main { width:min(900px,calc(100% - 36px)); margin:0 auto; }
+    .hero { padding:58px 0 28px; }
+    .eyebrow { color:var(--blue); font-size:12px; letter-spacing:1.4px; font-weight:800; }
+    h1 { margin:10px 0 12px; font-size:clamp(34px,6vw,48px); line-height:1.12; letter-spacing:-1.8px; }
+    .hero p { max-width:720px; margin:0; color:var(--muted); font-size:17px; }
+    .tool-panel { margin:22px 0 48px; padding:clamp(20px,4vw,32px); border:1px solid var(--line); border-radius:20px; box-shadow:0 12px 35px rgba(15,23,42,.06); }
+    .field label { display:block; margin-bottom:9px; font-size:14px; font-weight:700; }
+    textarea { display:block; width:100%; min-height:190px; resize:vertical; padding:15px; border:1px solid #cbd5e1; border-radius:12px; outline:none; color:var(--ink); background:#fff; font:15px/1.65 "DM Sans",Arial,sans-serif; }
+    textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+    .button-row { display:flex; flex-wrap:wrap; gap:10px; margin:17px 0 22px; }
+    button { border:0; border-radius:10px; padding:11px 15px; cursor:pointer; font:700 14px "DM Sans",Arial,sans-serif; transition:background .15s ease,transform .15s ease; }
+    button:hover { transform:translateY(-1px); }
+    .action-button { color:#fff; background:var(--blue); }
+    .action-button:hover { background:#1d4ed8; }
+    .secondary-button { color:#1e40af; background:#eff6ff; }
+    .secondary-button:hover { background:#dbeafe; }
+    .output-wrap { margin-top:4px; }
+    .output-text { min-height:170px; background:var(--surface); }
+    .output-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .hint { margin:13px 0 0; color:var(--muted); font-size:13px; }
+    .content-section { padding:12px 0 32px; }
+    .content-section h2 { margin:0 0 10px; font-size:25px; letter-spacing:-.5px; }
+    .content-section p, .content-section li { color:#475569; }
+    .content-section ul { padding-left:22px; }
+    .faq { padding:16px 0; border-bottom:1px solid var(--line); }
+    .faq h3 { margin:0 0 5px; font-size:16px; }
+    .faq p { margin:0; }
+    footer { margin-top:34px; padding:24px max(22px,calc((100% - 1120px)/2)); border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; color:var(--muted); font-size:13px; }
+    .footer-links { display:flex; gap:17px; }
+    .footer-links a { text-decoration:none; }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,15px); padding:11px 16px; border-radius:10px; background:#0f172a; color:#fff; font-size:14px; opacity:0; pointer-events:none; transition:all .2s ease; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:720px) { .topbar { align-items:flex-start; flex-wrap:wrap; } nav { order:3; width:100%; gap:15px; } .header-cta { margin-left:auto; } .hero { padding-top:42px; } }
+    @media(max-width:440px) { .header-cta { display:none; } .button-row button { flex:1 1 calc(50% - 10px); } footer { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ToolNova home"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#tools">All tools</a>
+      <a href="index.html#image-tools">Image tools</a>
+      <a href="index.html#pdf-tools">PDF tools</a>
+      <a href="index.html#text-tools">Text tools</a>
+    </nav>
+    <a class="header-cta" href="index.html#tools">Explore tools ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">FREE ONLINE TEXT TOOL</div>
+      <h1>Case Converter</h1>
+      <p>Convert text to uppercase, lowercase, title case or sentence case in seconds. Your text is processed locally in your browser and is not uploaded to a ToolNova server.</p>
+    </section>
+
+    <section class="tool-panel" aria-label="Case converter tool">
+      <div class="field">
+        <label for="text">Your text</label>
+        <textarea id="text" rows="7" placeholder="Type or paste your text here..."></textarea>
+      </div>
+
+      <div class="button-row" aria-label="Choose text case">
+        <button class="action-button" type="button" data-case="upper">UPPERCASE</button>
+        <button class="secondary-button" type="button" data-case="lower">lowercase</button>
+        <button class="secondary-button" type="button" data-case="title">Title Case</button>
+        <button class="secondary-button" type="button" data-case="sentence">Sentence case</button>
+      </div>
+
+      <div class="field output-wrap">
+        <label for="output">Result</label>
+        <textarea id="output" class="output-text" rows="6" readonly placeholder="Your converted text will appear here..."></textarea>
+      </div>
+      <div class="output-actions">
+        <button class="action-button" id="copy" type="button">Copy result</button>
+        <button class="secondary-button" id="clear" type="button">Clear text</button>
+      </div>
+      <p class="hint">Choose a conversion style above. The original text stays unchanged, and the converted result appears below.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>How to use the Case Converter</h2>
+      <ul>
+        <li>Type or paste your text into the input box.</li>
+        <li>Choose UPPERCASE, lowercase, Title Case or Sentence case.</li>
+        <li>Review the converted text in the result box.</li>
+        <li>Select Copy result to copy the converted text.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Text case options</h2>
+      <p><strong>UPPERCASE:</strong> Changes all letters to capital letters.</p>
+      <p><strong>lowercase:</strong> Changes all letters to small letters.</p>
+      <p><strong>Title Case:</strong> Capitalizes the first letter of each word.</p>
+      <p><strong>Sentence case:</strong> Capitalizes the first letter at the beginning of a sentence.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <h3>Is the ToolNova Case Converter free?</h3>
+        <p>Yes. You can use all four text case options for free without creating an account.</p>
+      </div>
+      <div class="faq">
+        <h3>Is my text uploaded to a server?</h3>
+        <p>No. The conversion runs in your browser. The text you enter is not sent to a ToolNova server.</p>
+      </div>
+      <div class="faq">
+        <h3>Can I copy the converted text?</h3>
+        <p>Yes. Select the Copy result button to copy the output to your clipboard. Clipboard access depends on your browser permissions.</p>
+      </div>
+      <div class="faq">
+        <h3>Does the tool change my original text?</h3>
+        <p>No. Your original text remains in the first box, while the converted version appears separately in the result box.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
+    <span>© <span id="year"></span> ToolNova. Free tools for everyday tasks.</span>
+    <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const textInput = document.getElementById("text");
+    const output = document.getElementById("output");
+    const toastElement = document.getElementById("toast");
+    let toastTimer;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function convertText(value, type) {
+      if (type === "upper") return value.toUpperCase();
+      if (type === "lower") return value.toLowerCase();
+      if (type === "title") {
+        return value.toLowerCase().replace(/\b\p{L}/gu, letter => letter.toUpperCase());
+      }
+      return value.toLowerCase().replace(/(^\s*\p{L}|[.!?]\s+\p{L})/gu, match => match.toUpperCase());
+    }
+
+    function showToast(message) {
+      toastElement.textContent = message;
+      toastElement.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastElement.classList.remove("show"), 2400);
+    }
+
+    document.querySelectorAll("[data-case]").forEach(button => {
+      button.addEventListener("click", () => {
+        output.value = convertText(textInput.value, button.dataset.case);
+        if (!textInput.value) showToast("Enter some text first.");
+      });
+    });
+
+    document.getElementById("copy").addEventListener("click", async () => {
+      if (!output.value) {
+        showToast("Nothing to copy.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(output.value);
+        showToast("Copied to clipboard.");
+      } catch {
+        output.focus();
+        output.select();
+        const copied = document.execCommand("copy");
+        showToast(copied ? "Copied to clipboard." : "Clipboard access was blocked by your browser.");
+      }
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      textInput.value = "";
+      output.value = "";
+      textInput.focus();
+      showToast("Text cleared.");
+    });
+  </script>
+</body>
+</html>
