@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Extract selected pages from a PDF online for free with ToolNova. Enter page numbers or ranges and download a new PDF privately in your browser.">
+  <link rel="canonical" href="https://toolnova-ajl.pages.dev/pdf-page-extractor.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free PDF Page Extractor Online | ToolNova">
+  <meta property="og:description" content="Extract specific pages from a PDF and download a new document. Files are processed locally in your browser.">
+  <meta property="og:url" content="https://toolnova-ajl.pages.dev/pdf-page-extractor.html">
+  <meta property="og:site_name" content="ToolNova">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free PDF Page Extractor Online | ToolNova">
+  <meta name="twitter:description" content="Select PDF pages by number or range and save them as a new PDF privately in your browser.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Free PDF Page Extractor Online | ToolNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ToolNova PDF Page Extractor",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free browser-based tool to extract selected pages from a PDF without uploading the file to a ToolNova server."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolnova-ajl.pages.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "PDF Page Extractor", "item": "https://toolnova-ajl.pages.dev/pdf-page-extractor.html" }
+    ]
+  }
+  </script>
+  <style>
+    .page-wrap{max-width:900px;margin:0 auto;padding:54px 22px 76px}
+    .breadcrumb{font-size:12px;color:var(--muted);margin:0 0 18px}
+    .breadcrumb a{color:#2563eb;text-decoration:none}
+    .page-intro{text-align:center;margin-bottom:30px}
+    .page-intro h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.8px;margin:12px 0}
+    .page-intro p{max-width:680px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.7}
+    .editor-panel{max-width:700px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #1e3a8a0c}
+    .upload-area{border:2px dashed #bfd0e5;border-radius:13px;background:#f8fbff;padding:30px 18px;text-align:center}
+    .upload-area strong{display:block;margin-bottom:7px}
+    .upload-area p{font-size:12px;color:var(--muted);margin:0 0 14px}
+    .upload-area input{max-width:100%;font:12px "DM Sans"}
+    .control-heading{font-size:12px;font-weight:700;color:#475569;margin:22px 0 10px}
+    .page-input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:14px "DM Sans",sans-serif;color:var(--ink);background:#fff;box-sizing:border-box}
+    .page-help{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+    .file-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px;margin-top:14px}
+    .file-name{min-width:0;overflow-wrap:anywhere;color:var(--ink);font-weight:600}
+    .file-pages{flex:none;color:var(--muted)}
+    .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .button-row button{min-height:43px}
+    .page-copy{max-width:760px;margin:42px auto 0;color:#475569;font-size:14px;line-height:1.8}
+    .page-copy h2{color:var(--ink);font-size:22px;letter-spacing:-.5px;margin:28px 0 8px}
+    .page-copy h3{color:var(--ink);font-size:16px;margin:20px 0 5px}
+    .page-copy ul,.page-copy ol{padding-left:21px}
+    .notice{margin-top:14px;font-size:11px;color:#64748b;line-height:1.6}
+    .tool-status-error{color:#b42318}
+    .tool-status-success{color:#167647}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    @media(max-width:600px){.page-wrap{padding:40px 16px 55px}.editor-panel{padding:17px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ToolNova home"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
+    <nav><a href="index.html#tools">All tools</a><a href="index.html#about">About</a></nav>
+    <a class="header-cta" href="index.html#tools">Explore tools <span>↗</span></a>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> / PDF Page Extractor</div>
+    <section class="page-intro">
+      <div class="eyebrow">FREE ONLINE PDF TOOL</div>
+      <h1>PDF Page Extractor</h1>
+      <p>Choose a PDF, enter the page numbers or ranges you want to keep, and create a new PDF containing only those pages. Everything is processed locally in your browser.</p>
+    </section>
+
+    <section class="editor-panel" aria-label="PDF page extractor tool">
+      <div class="upload-area">
+        <strong>Choose a PDF file</strong>
+        <p>Select one PDF file · Maximum file size: 50 MB</p>
+        <input id="pdfFile" type="file" accept="application/pdf,.pdf" aria-label="Choose a PDF file">
+      </div>
+
+      <div id="fileInfo" class="file-info" hidden>
+        <span class="file-name" id="fileName"></span>
+        <span class="file-pages" id="pageCount"></span>
+      </div>
+
+      <div class="control-heading">Pages to extract</div>
+      <input class="page-input" id="pageRanges" type="text" inputmode="text" placeholder="Example: 1, 3-5, 8" aria-label="Page numbers or ranges to extract" disabled>
+      <p class="page-help">Enter page numbers separated by commas. Use a hyphen for a range, for example: 1, 3-5, 8. Page numbering starts at 1.</p>
+
+      <div class="button-row">
+        <button class="secondary-button" id="clearButton" type="button" disabled>Clear file</button>
+        <button class="action-button" id="extractButton" type="button" disabled>Extract pages</button>
+      </div>
+      <div id="status" class="notice" role="status" aria-live="polite">Choose a PDF file to get started.</div>
+      <p class="notice">Privacy: your PDF is processed locally in your browser. It is not uploaded to a ToolNova server. The extracted document is created on your device.</p>
+    </section>
+
+    <article class="page-copy">
+      <h2>How to extract pages from a PDF</h2>
+      <ol>
+        <li>Select one PDF file from your device.</li>
+        <li>Check the total page count shown below the upload area.</li>
+        <li>Enter the page numbers or ranges you want to extract, such as <strong>1, 3-5, 8</strong>.</li>
+        <li>Select Extract pages. When processing is complete, download your new PDF.</li>
+      </ol>
+
+      <h2>Extract the pages you need</h2>
+      <p>A PDF page extractor can help you make a shorter document from a larger PDF. Keep selected pages for sharing, studying, printing or organizing documents. The original PDF remains unchanged.</p>
+      <h3>Can I extract more than one page?</h3>
+      <p>Yes. Enter multiple page numbers separated by commas, or use ranges. For example, 2, 4-6, 9 extracts pages 2, 4, 5, 6 and 9.</p>
+      <h3>Does the order matter?</h3>
+      <p>Yes. Pages are added to the new PDF in the order you enter them. You can enter ranges and individual page numbers together.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Is this PDF page extractor free?</h3>
+      <p>Yes. ToolNova's PDF Page Extractor is free to use in your browser.</p>
+      <h3>Are my PDF files uploaded?</h3>
+      <p>No. The extraction runs locally in your browser. Your selected PDF is not uploaded to a ToolNova processing server.</p>
+      <h3>Can I extract a range of pages?</h3>
+      <p>Yes. Use a hyphen between the first and last page numbers, such as 3-7.</p>
+      <h3>Can I enter page numbers in any order?</h3>
+      <p>Yes. The extracted PDF follows the order you enter. For example, 5, 1-2 puts page 5 first, followed by pages 1 and 2.</p>
+      <h3>Will the original PDF be changed?</h3>
+      <p>No. The tool creates a separate PDF containing your selected pages. Your original file remains unchanged.</p>
+      <h3>Can I extract pages from a password-protected PDF?</h3>
+      <p>Password-protected or restricted PDFs may not be supported. If the file cannot be opened by the browser-based PDF library, the tool will show an error.</p>
+      <h3>Can I merge PDF files too?</h3>
+      <p>Yes. Use the <a href="pdf-merger.html">PDF Merger</a> to combine multiple PDF documents into one file.</p>
+    </article>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
+    <span>© <span id="year"></span> ToolNova. Free tools for everyday tasks.</span>
+    <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const fileInput = document.getElementById("pdfFile");
+    const fileInfo = document.getElementById("fileInfo");
+    const fileName = document.getElementById("fileName");
+    const pageCount = document.getElementById("pageCount");
+    const pageRangesInput = document.getElementById("pageRanges");
+    const clearButton = document.getElementById("clearButton");
+    const extractButton = document.getElementById("extractButton");
+    const statusBox = document.getElementById("status");
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+    const MAX_FILE_BYTES = 50 * 1024 * 1024;
+    let selectedFile = null;
+    let totalPages = 0;
+    let isProcessing = false;
+
+    function setStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.classList.remove("tool-status-error", "tool-status-success");
+      if (type === "error") statusBox.classList.add("tool-status-error");
+      if (type === "success") statusBox.classList.add("tool-status-success");
+    }
+
+    function updateControls() {
+      clearButton.disabled = !selectedFile || isProcessing;
+      extractButton.disabled = !selectedFile || !totalPages || isProcessing;
+      fileInput.disabled = isProcessing;
+      pageRangesInput.disabled = !selectedFile || !totalPages || isProcessing;
+    }
+
+    function clearFile() {
+      selectedFile = null;
+      totalPages = 0;
+      fileInput.value = "";
+      pageRangesInput.value = "";
+      fileInfo.hidden = true;
+      fileName.textContent = "";
+      pageCount.textContent = "";
+      updateControls();
+      setStatus("Choose a PDF file to get started.");
+    }
+
+    function parsePageRanges(value, maxPages) {
+      const input = value.trim();
+      if (!input) throw new Error("Enter the page numbers or ranges you want to extract.");
+
+      const parts = input.split(",");
+      const pageIndices = [];
+      const seen = new Set();
+
+      for (const rawPart of parts) {
+        const part = rawPart.trim();
+        if (!part) throw new Error("Check the page list. There appears to be an empty item.");
+
+        let start;
+        let end;
+        if (/^\d+$/.test(part)) {
+          start = Number(part);
+          end = start;
+        } else {
+          const match = part.match(/^(\d+)\s*-\s*(\d+)$/);
+          if (!match) throw new Error(`"${part}" is not valid. Use a page number or a range such as 2-5.`);
+          start = Number(match[1]);
+          end = Number(match[2]);
+        }
+
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < 1) {
+          throw new Error("Page numbers must be positive whole numbers starting at 1.");
+        }
+        if (start > end) throw new Error(`The range "${part}" starts after it ends. Enter the smaller page first.`);
+        if (end > maxPages) throw new Error(`Page ${end} is outside this PDF. It has ${maxPages} page${maxPages === 1 ? "" : "s"}.`);
+
+        for (let page = start; page <= end; page++) {
+          if (seen.has(page)) throw new Error(`Page ${page} is listed more than once. Remove duplicate page numbers or overlapping ranges.`);
+          seen.add(page);
+          pageIndices.push(page - 1);
+        }
+      }
+
+      if (!pageIndices.length) throw new Error("Enter at least one page to extract.");
+      return pageIndices;
+    }
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      selectedFile = null;
+      totalPages = 0;
+      pageRangesInput.value = "";
+      fileInfo.hidden = true;
+      updateControls();
+
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        fileInput.value = "";
+        setStatus("Please select a PDF file only.", "error");
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        fileInput.value = "";
+        setStatus(`"${file.name}" is larger than 50 MB. Please choose a smaller file.`, "error");
+        return;
+      }
+
+      setStatus("Reading your PDF and checking its pages...");
+      try {
+        if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+          throw new Error("The PDF processing library could not load. Check your internet connection and refresh the page.");
+        }
+        const bytes = await file.arrayBuffer();
+        const pdf = await window.PDFLib.PDFDocument.load(bytes);
+        totalPages = pdf.getPageCount();
+        if (!totalPages) throw new Error("No pages were found in this PDF.");
+
+        selectedFile = file;
+        fileName.textContent = file.name;
+        pageCount.textContent = `${totalPages} page${totalPages === 1 ? "" : "s"} total`;
+        fileInfo.hidden = false;
+        pageRangesInput.disabled = false;
+        updateControls();
+        setStatus(`PDF ready. Enter the pages you want to extract (1-${totalPages}).`, "success");
+      } catch (error) {
+        console.error("PDF read error:", error);
+        selectedFile = null;
+        totalPages = 0;
+        fileInput.value = "";
+        updateControls();
+        setStatus(error.message && error.message.startsWith("The PDF processing library")
+          ? error.message
+          : "Could not read this PDF. It may be damaged, encrypted or unsupported. Please try another PDF.", "error");
+      }
+    });
+
+    clearButton.addEventListener("click", clearFile);
+
+    extractButton.addEventListener("click", async () => {
+      if (!selectedFile || isProcessing) return;
+
+      let pageIndices;
+      try {
+        pageIndices = parsePageRanges(pageRangesInput.value, totalPages);
+      } catch (error) {
+        setStatus(error.message, "error");
+        return;
+      }
+
+      if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+        setStatus("The PDF processing library could not load. Check your internet connection and refresh the page.", "error");
+        return;
+      }
+
+      isProcessing = true;
+      updateControls();
+      setStatus("Extracting your selected pages. Please wait...");
+
+      try {
+        const bytes = await selectedFile.arrayBuffer();
+        const sourcePdf = await window.PDFLib.PDFDocument.load(bytes);
+        const extractedPdf = await window.PDFLib.PDFDocument.create();
+        const copiedPages = await extractedPdf.copyPages(sourcePdf, pageIndices);
+        copiedPages.forEach(page => extractedPdf.addPage(page));
+
+        const outputBytes = await extractedPdf.save();
+        const blob = new Blob([outputBytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "toolnova-extracted-pages.pdf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        setStatus(`Success! ${pageIndices.length} page${pageIndices.length === 1 ? "" : "s"} extracted. Your new PDF download should begin automatically.`, "success");
+      } catch (error) {
+        console.error("PDF extraction error:", error);
+        setStatus("Could not extract pages from this PDF. The file may be damaged, encrypted or unsupported. Please try another PDF.", "error");
+      } finally {
+        isProcessing = false;
+        updateControls();
+      }
+    });
+  </script>
+</body>
+</html>
