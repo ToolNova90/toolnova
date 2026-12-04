@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Age Calculator Online – Calculate Your Age in Years, Months & Days | ToolNova</title>
+  <meta name="description" content="Calculate your exact age in years, months and days with ToolNova's free online age calculator. Enter your date of birth and get an instant result in your browser.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://toolnova-ajl.pages.dev/age-calculator.html">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Online Age Calculator | ToolNova">
+  <meta property="og:description" content="Find your age in years, months and days with this free browser-based age calculator.">
+  <meta property="og:url" content="https://toolnova-ajl.pages.dev/age-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#2563eb;--blue-dark:#1d4ed8;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f8fafc;color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .site-header{background:#fff;border-bottom:1px solid var(--line)}
+    .nav{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:23px;font-weight:800;letter-spacing:-1px;color:#172033}.brand span{color:var(--blue)}
+    .nav-links{display:flex;gap:22px;align-items:center;color:#475569;font-size:14px;font-weight:600}
+    .nav-links a:hover,.back-link:hover{color:var(--blue)}
+    main{max-width:920px;margin:0 auto;padding:48px 22px 70px}
+    .back-link{display:inline-block;color:#475569;font-size:14px;font-weight:600;margin-bottom:22px}
+    .eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 9px}
+    h1{font-size:clamp(30px,5vw,43px);line-height:1.15;letter-spacing:-1.5px;margin:0 0 14px}
+    .intro{max-width:720px;color:var(--muted);font-size:17px;margin:0 0 28px}
+    .tool-card,.content-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
+    .tool-card{margin-bottom:28px}
+    .field{margin-bottom:18px}
+    label{display:block;font-size:14px;font-weight:700;margin-bottom:9px}
+    input[type=date]{width:100%;max-width:430px;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font:15px "DM Sans",Arial,sans-serif;color:var(--ink);background:#fff;outline:none}
+    input[type=date]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+    button{font:700 14px "DM Sans",Arial,sans-serif;border:0;border-radius:10px;padding:12px 19px;cursor:pointer;transition:background .15s,transform .15s}
+    button:active{transform:translateY(1px)}
+    .primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue-dark)}
+    .secondary{background:#eff6ff;color:#1d4ed8}.secondary:hover{background:#dbeafe}
+    .result{display:none;margin-top:22px;padding:20px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:13px}
+    .result.show{display:block}
+    .result-title{font-size:13px;color:#166534;font-weight:700;margin:0 0 14px}
+    .age-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .age-unit{background:#fff;border:1px solid #dcfce7;border-radius:10px;padding:15px;text-align:center}
+    .age-number{display:block;color:#166534;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.2}
+    .age-label{font-size:13px;color:#64748b;font-weight:600}
+    .status{min-height:23px;color:#b91c1c;font-size:13px;font-weight:600;margin:12px 0 0}
+    .content-card{margin-top:22px}
+    h2{font-size:22px;letter-spacing:-.5px;margin:0 0 12px}
+    h3{font-size:17px;margin:20px 0 6px}
+    .content-card p,.content-card li{color:#526176;font-size:15px}
+    .content-card ol,.content-card ul{padding-left:21px}
+    .related{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .related a{border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:#1d4ed8;font-size:14px;font-weight:600;background:#fff}
+    footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px}
+    .footer-inner{max-width:1120px;margin:auto;padding:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    @media(max-width:650px){.nav{align-items:flex-start;flex-direction:column}.nav-links{gap:14px;flex-wrap:wrap}.tool-card,.content-card{padding:19px}main{padding-top:32px}.intro{font-size:15px}.age-grid{gap:7px}.age-unit{padding:12px 5px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"ToolNova Age Calculator",
+    "applicationCategory":"CalculatorApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "description":"A free online age calculator that calculates age in years, months and days from a date of birth."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Tool<span>Nova</span></a>
+      <div class="nav-links">
+        <a href="index.html#tools">All tools</a>
+        <a href="index.html#image-tools">Image tools</a>
+        <a href="index.html#pdf-tools">PDF tools</a>
+        <a href="index.html#text-tools">Text tools</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back-link" href="index.html#tools">← Back to all tools</a>
+    <p class="eyebrow">Free online calculator</p>
+    <h1>Age Calculator</h1>
+    <p class="intro">Calculate your age in years, months and days by entering your date of birth. Get your result instantly with this free calculator, processed directly in your browser.</p>
+
+    <section class="tool-card" aria-label="Age calculator">
+      <div class="field">
+        <label for="dob">Date of birth</label>
+        <input id="dob" type="date">
+      </div>
+      <button class="primary" id="calculateButton" type="button">Calculate age</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="result" id="result" aria-live="polite">
+        <p class="result-title">Your age as of today</p>
+        <div class="age-grid">
+          <div class="age-unit"><span class="age-number" id="years">0</span><span class="age-label">Years</span></div>
+          <div class="age-unit"><span class="age-number" id="months">0</span><span class="age-label">Months</span></div>
+          <div class="age-unit"><span class="age-number" id="days">0</span><span class="age-label">Days</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <h2>How to use the age calculator</h2>
+      <ol>
+        <li>Select your date of birth using the date field.</li>
+        <li>Click the <strong>Calculate age</strong> button.</li>
+        <li>Your age will appear as years, months and days.</li>
+      </ol>
+      <h2>How is age calculated?</h2>
+      <p>The calculator compares your date of birth with today's date. It works out the completed years, remaining months and remaining days, accounting for the number of days in each calendar month.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>Frequently asked questions</h2>
+      <h3>Is this age calculator free?</h3>
+      <p>Yes. ToolNova's age calculator is free to use and does not require an account.</p>
+      <h3>Can it calculate age in years, months and days?</h3>
+      <p>Yes. The result is divided into completed years, remaining months and remaining days.</p>
+      <h3>Can I enter a future date of birth?</h3>
+      <p>No. The calculator accepts dates up to today and displays a message if a future date is entered.</p>
+      <h3>Is my date of birth uploaded?</h3>
+      <p>No. The calculation runs locally in your browser. Your date of birth is not sent to a ToolNova server by this page.</p>
+    </section>
+
+    <section class="content-card">
+      <h2>Explore more free tools</h2>
+      <div class="related">
+        <a href="percentage-calculator.html">Percentage Calculator</a>
+        <a href="unit-converter.html">Unit Converter</a>
+        <a href="word-character-counter.html">Word &amp; Character Counter</a>
+        <a href="case-converter.html">Case Converter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> ToolNova. Free browser-based tools.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const dobInput = document.getElementById("dob");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    function localDateString(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function daysInMonth(year, monthIndex) {
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    dobInput.max = localDateString(new Date());
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("calculateButton").addEventListener("click", () => {
+      const value = dobInput.value;
+      result.classList.remove("show");
+      status.textContent = "";
+
+      if (!value) {
+        status.textContent = "Please select your date of birth.";
+        return;
+      }
+
+      const [birthYear, birthMonth, birthDay] = value.split("-").map(Number);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const birth = new Date(birthYear, birthMonth - 1, birthDay);
+
+      if (Number.isNaN(birth.getTime()) || birth > today) {
+        status.textContent = "Date of birth cannot be in the future.";
+        return;
+      }
+
+      let years = today.getFullYear() - birthYear;
+      let months = today.getMonth() - (birthMonth - 1);
+      let days = today.getDate() - birthDay;
+
+      if (days < 0) {
+        months -= 1;
+        const previousMonth = today.getMonth() - 1;
+        const previousMonthYear = previousMonth < 0 ? today.getFullYear() - 1 : today.getFullYear();
+        const previousMonthIndex = (previousMonth + 12) % 12;
+        days += daysInMonth(previousMonthYear, previousMonthIndex);
+      }
+
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      document.getElementById("years").textContent = years;
+      document.getElementById("months").textContent = months;
+      document.getElementById("days").textContent = days;
+      result.classList.add("show");
+    });
+  </script>
+</body>
+</html>
