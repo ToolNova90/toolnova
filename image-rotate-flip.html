@@ -36,7 +36,8 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolnova-ajl.pages.dev/" },
-      { "@type": "ListItem", "position": 2, "name": "Image Rotate & Flip", "item": "https://toolnova-ajl.pages.dev/image-rotate-flip.html" }
+      { "@type": "ListItem", "position": 2, "name": "Image Tools", "item": "https://toolnova-ajl.pages.dev/#tools" },
+      { "@type": "ListItem", "position": 3, "name": "Image Rotate & Flip", "item": "https://toolnova-ajl.pages.dev/image-rotate-flip.html" }
     ]
   }
   </script>
@@ -44,6 +45,10 @@
     .page-wrap{max-width:900px;margin:0 auto;padding:54px 22px 76px}
     .breadcrumb{font-size:12px;color:var(--muted);margin:0 0 18px}
     .breadcrumb a{color:#2563eb;text-decoration:none}
+    .breadcrumb a:hover{text-decoration:underline}
+    .related-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+    .related-tools a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:#2563eb;text-decoration:none;background:#fff;font-size:13px}
+    .related-tools a:hover{border-color:#2563eb;background:#f8fbff}
     .page-intro{text-align:center;margin-bottom:30px}
     .page-intro h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.8px;margin:12px 0}
     .page-intro p{max-width:680px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.7}
@@ -80,7 +85,9 @@
   </header>
 
   <main class="page-wrap">
-    <div class="breadcrumb"><a href="index.html">Home</a> / Image Rotate &amp; Flip</div>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / <a href="index.html#tools">Image Tools</a> / <span aria-current="page">Image Rotate &amp; Flip</span>
+    </nav>
     <section class="page-intro">
       <div class="eyebrow">FREE ONLINE IMAGE TOOL</div>
       <h1>Image Rotate &amp; Flip</h1>
@@ -147,15 +154,23 @@
       <p>No. Editing happens locally in your browser. Your selected image is not uploaded to a ToolNova processing server.</p>
       <h3>Can I undo my changes?</h3>
       <p>Use Reset changes to return to the original image before making another edit.</p>
+      <h2>Explore more free image tools</h2>
+      <p>Continue editing with these free browser-based ToolNova image tools:</p>
+      <ul class="related-tools">
+        <li><a href="image-compressor.html">Image Compressor</a></li>
+        <li><a href="image-resizer.html">Image Resizer</a></li>
+        <li><a href="image-cropper.html">Image Cropper</a></li>
+        <li><a href="image-converter.html">Image Converter</a></li>
+      </ul>
       <h3>Can I also resize or convert an image?</h3>
-      <p>Yes. Try the <a href="image-resizer.html">Image Resizer</a>, <a href="image-converter.html">Image Converter</a> or <a href="image-compressor.html">Image Compressor</a> for those tasks.</p>
+      <p>Yes. Use the <a href="image-resizer.html">Image Resizer</a> to change dimensions, the <a href="image-converter.html">Image Converter</a> to change formats, or the <a href="image-compressor.html">Image Compressor</a> to reduce file size.</p>
     </article>
   </main>
 
   <footer>
     <a class="brand footer-brand" href="index.html"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
     <span>© <span id="year"></span> ToolNova. Free tools for everyday tasks.</span>
-    <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div>
+    <div class="footer-links"><a href="index.html#tools">All tools</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div>
   </footer>
 
   <script>
