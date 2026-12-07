@@ -1,144 +1,756 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Percentage Calculator – Free Online Percentage Tool | ToolNova</title>
   <meta name="description" content="Calculate percentages, find what percent one number is of another, and work out percentage increase or decrease for free with ToolNova's online percentage calculator.">
+  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://toolnova-ajl.pages.dev/percentage-calculator.html">
+  <meta name="theme-color" content="#2563eb">
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="Free Percentage Calculator | ToolNova">
   <meta property="og:description" content="Calculate percentages and percentage change quickly with this free browser-based calculator.">
   <meta property="og:url" content="https://toolnova-ajl.pages.dev/percentage-calculator.html">
   <meta property="og:site_name" content="ToolNova">
+
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="twitter:title" content="Free Percentage Calculator | ToolNova">
+  <meta name="twitter:description" content="Calculate percentages and percentage change with this free online tool.">
+
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"SoftwareApplication",
-    "name":"ToolNova Percentage Calculator",
-    "applicationCategory":"UtilitiesApplication",
-    "operatingSystem":"Any",
-    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-    "description":"A free browser-based calculator for percentages and percentage change."
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://toolnova-ajl.pages.dev/percentage-calculator.html#software",
+        "name": "ToolNova Percentage Calculator",
+        "url": "https://toolnova-ajl.pages.dev/percentage-calculator.html",
+        "applicationCategory": "CalculatorApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "A free browser-based calculator for percentages, percentage comparisons and percentage increase or decrease."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://toolnova-ajl.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Percentage Calculator",
+            "item": "https://toolnova-ajl.pages.dev/percentage-calculator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate a percentage of a number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the percentage by 100, then multiply the result by the number. For example, 20% of 150 is 30."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find what percentage one number is of another?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the first number by the second number and multiply by 100."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is percentage increase or decrease calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subtract the starting value from the ending value, divide by the absolute starting value, and multiply by 100."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this percentage calculator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ToolNova's percentage calculator is free to use and does not require an account or API key."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
+
   <style>
-    :root{color-scheme:light;--blue:#2563eb;--blue-dark:#1d4ed8;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f6f8fc;--white:#fff;--green:#15803d}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
-    header{background:#fff;border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:22px;font-weight:850;letter-spacing:-.8px;color:var(--ink)}.brand span{color:var(--blue)}.navlinks{display:flex;gap:22px;font-size:14px;font-weight:650;color:#475569}
-    main{padding:48px 0 70px}.crumb{font-size:13px;color:var(--muted);margin-bottom:20px}.hero{text-align:center;max-width:760px;margin:0 auto 30px}.eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:800;color:var(--blue)}h1{font-size:clamp(32px,5vw,46px);line-height:1.13;letter-spacing:-1.5px;margin:9px 0 14px}.hero p{margin:0;color:var(--muted);font-size:17px}
-    .calculator{max-width:760px;margin:30px auto;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 12px 35px rgba(15,23,42,.06)}
-    label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}.field{margin-bottom:18px}select,input{width:100%;height:48px;border:1px solid #cbd5e1;border-radius:10px;padding:0 13px;background:#fff;color:var(--ink);font:inherit;font-size:15px;outline:none}select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-    .formrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hint{font-size:13px;color:var(--muted);margin:5px 0 0}.action{width:100%;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:750;font-size:15px;padding:14px 20px;cursor:pointer}.action:hover{background:var(--blue-dark)}
-    .result{display:none;margin-top:20px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:13px;padding:20px;text-align:center}.result.show{display:block}.result small{display:block;color:#166534;font-weight:750;letter-spacing:.7px;text-transform:uppercase;font-size:11px}.result strong{display:block;color:#14532d;font-size:clamp(27px,5vw,38px);line-height:1.25;margin:5px 0;overflow-wrap:anywhere}.result p{margin:0;color:#166534;font-size:14px}.error{display:none;margin-top:14px;color:#b91c1c;font-size:14px;font-weight:650}.error.show{display:block}
-    .content{max-width:760px;margin:0 auto}.content h2{font-size:24px;letter-spacing:-.5px;margin:34px 0 10px}.content p,.content li{color:#475569}.formula{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:12px 0;color:#334155}.faq{border-top:1px solid var(--line);padding:16px 0}.faq h3{font-size:16px;margin:0 0 5px}.faq p{margin:0}
-    .related{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.related a{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px}
-    footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footlinks{display:flex;gap:18px}
-    @media(max-width:620px){.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0}.navlinks{gap:13px;font-size:13px}.formrow{grid-template-columns:1fr}main{padding-top:30px}.hero p{font-size:15px}}
+    :root {
+      color-scheme: light;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f6f8fc;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -.8px;
+      color: var(--ink);
+    }
+
+    .brand span { color: var(--blue); }
+
+    .navlinks {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 650;
+      color: #475569;
+    }
+
+    main { padding: 42px 0 70px; }
+
+    .crumb {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1.7px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.13;
+      letter-spacing: -1.5px;
+      margin: 9px 0 14px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .calculator {
+      max-width: 760px;
+      margin: 30px auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(20px, 4vw, 34px);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, .06);
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    select,
+    input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 13px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, .35);
+      outline-offset: 3px;
+    }
+
+    .formrow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 5px 0 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action,
+    .clear-button {
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 750;
+      font-size: 15px;
+      padding: 13px 20px;
+      cursor: pointer;
+    }
+
+    .action {
+      flex: 1;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .action:hover { background: var(--blue-dark); }
+
+    .clear-button {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .clear-button:hover { background: #dbeafe; }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      border-radius: 13px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .result.show { display: block; }
+
+    .result small {
+      display: block;
+      color: #166534;
+      font-weight: 750;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .result strong {
+      display: block;
+      color: #14532d;
+      font-size: clamp(27px, 5vw, 38px);
+      line-height: 1.25;
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .result p {
+      margin: 0;
+      color: #166534;
+      font-size: 14px;
+    }
+
+    .error {
+      display: none;
+      margin-top: 14px;
+      color: #b91c1c;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .error.show { display: block; }
+
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .content h2 {
+      font-size: 24px;
+      letter-spacing: -.5px;
+      margin: 34px 0 10px;
+    }
+
+    .content p,
+    .content li { color: #475569; }
+
+    .formula {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 12px 0;
+      color: #334155;
+      overflow-wrap: anywhere;
+    }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      padding: 16px 0;
+    }
+
+    .faq h3 {
+      font-size: 16px;
+      margin: 0 0 5px;
+    }
+
+    .faq p { margin: 0; }
+
+    .related {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .related a {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footlinks {
+      display: flex;
+      gap: 18px;
+    }
+
+    @media (max-width: 620px) {
+      .nav {
+        min-height: 66px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .navlinks {
+        gap: 13px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+
+      .formrow { grid-template-columns: 1fr; }
+
+      main { padding-top: 30px; }
+
+      .hero p { font-size: 15px; }
+
+      .buttons button { width: 100%; }
+    }
   </style>
 </head>
+
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">Tool<span>Nova</span></a><nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#image-tools">Image Tools</a><a href="index.html#text-tools">Text Tools</a><a href="index.html#calculator-tools">Calculators</a></nav></div></header>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Tool<span>Nova</span></a>
+
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#image-tools">Image Tools</a>
+      <a href="index.html#text-tools">Text Tools</a>
+      <a href="index.html#calculator-tools">Calculators</a>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
-  <div class="crumb"><a href="index.html">Home</a> / Calculators / Percentage Calculator</div>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a> /
+    <span>Calculators</span> /
+    <span aria-current="page">Percentage Calculator</span>
+  </nav>
+
   <section class="hero">
     <div class="eyebrow">FREE ONLINE CALCULATOR</div>
+
     <h1>Percentage Calculator</h1>
-    <p>Calculate a percentage, find what percent one number is of another, or work out the percentage increase or decrease. Free, fast and processed in your browser.</p>
+
+    <p>
+      Calculate a percentage, find what percent one number is of another,
+      or work out the percentage increase or decrease.
+      Free, fast and processed in your browser.
+    </p>
   </section>
+
   <section class="calculator" aria-label="Percentage calculator">
-    <div class="field">
-      <label for="kind">What do you want to calculate?</label>
-      <select id="kind">
-        <option value="of">What is X% of Y?</option>
-        <option value="is">X is what percent of Y?</option>
-        <option value="change">Percentage change from X to Y</option>
-      </select>
+    <form id="calculatorForm" novalidate>
+      <div class="field">
+        <label for="kind">What do you want to calculate?</label>
+
+        <select id="kind">
+          <option value="of">What is X% of Y?</option>
+          <option value="is">X is what percent of Y?</option>
+          <option value="change">Percentage change from X to Y</option>
+        </select>
+      </div>
+
+      <div class="formrow">
+        <div class="field">
+          <label id="labelA" for="a">Percentage (%)</label>
+          <input
+            id="a"
+            type="number"
+            step="any"
+            inputmode="decimal"
+            placeholder="e.g. 20"
+            aria-describedby="hintA"
+          >
+          <p class="hint" id="hintA">Enter the percentage value.</p>
+        </div>
+
+        <div class="field">
+          <label id="labelB" for="b">Number (Y)</label>
+          <input
+            id="b"
+            type="number"
+            step="any"
+            inputmode="decimal"
+            placeholder="e.g. 150"
+            aria-describedby="hintB"
+          >
+          <p class="hint" id="hintB">Enter the number.</p>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="action" type="submit">Calculate</button>
+        <button class="clear-button" id="clearButton" type="button">Clear</button>
+      </div>
+    </form>
+
+    <div class="error" id="error" role="alert" aria-live="assertive"></div>
+
+    <div class="result" id="result" aria-live="polite" aria-atomic="true">
+      <small>Your result</small>
+      <strong id="answer"></strong>
+      <p id="explanation"></p>
     </div>
-    <div class="formrow">
-      <div class="field"><label id="labelA" for="a">Percentage (%)</label><input id="a" type="number" step="any" inputmode="decimal" placeholder="e.g. 20"></div>
-      <div class="field"><label id="labelB" for="b">Number (Y)</label><input id="b" type="number" step="any" inputmode="decimal" placeholder="e.g. 150"></div>
-    </div>
-    <button class="action" id="run" type="button">Calculate</button>
-    <div class="error" id="error" role="alert"></div>
-    <div class="result" id="result" aria-live="polite"><small>Your result</small><strong id="answer"></strong><p id="explanation"></p></div>
   </section>
+
   <article class="content">
     <h2>How to use the Percentage Calculator</h2>
+
     <ol>
       <li>Choose the calculation you need from the dropdown.</li>
       <li>Enter both numbers in the fields.</li>
-      <li>Select <strong>Calculate</strong> to see your result instantly.</li>
+      <li>Select Calculate or press Enter to see your result.</li>
+      <li>Use Clear to start another calculation.</li>
     </ol>
+
     <h2>Percentage formulas</h2>
-    <div class="formula"><strong>Find X% of Y:</strong> (X ÷ 100) × Y</div>
-    <div class="formula"><strong>Find what percent X is of Y:</strong> (X ÷ Y) × 100</div>
-    <div class="formula"><strong>Percentage change from X to Y:</strong> ((Y − X) ÷ |X|) × 100</div>
-    <p>A positive percentage change means an increase; a negative percentage change means a decrease.</p>
+
+    <div class="formula">
+      <strong>Find X% of Y:</strong>
+      (X ÷ 100) × Y
+    </div>
+
+    <div class="formula">
+      <strong>Find what percent X is of Y:</strong>
+      (X ÷ Y) × 100
+    </div>
+
+    <div class="formula">
+      <strong>Percentage change from X to Y:</strong>
+      ((Y − X) ÷ |X|) × 100
+    </div>
+
+    <p>
+      A positive percentage change means an increase, while a negative
+      percentage change means a decrease. Percentage change cannot be
+      calculated when the starting value is zero.
+    </p>
+
     <h2>Frequently asked questions</h2>
-    <div class="faq"><h3>How do I calculate a percentage of a number?</h3><p>Divide the percentage by 100, then multiply the result by the number. For example, 20% of 150 is 30.</p></div>
-    <div class="faq"><h3>How do I find what percentage one number is of another?</h3><p>Divide the first number by the second number and multiply by 100. For example, 25 is 20% of 125.</p></div>
-    <div class="faq"><h3>How is percentage increase or decrease calculated?</h3><p>Subtract the starting value from the ending value, divide by the absolute starting value, and multiply by 100. A positive result is an increase and a negative result is a decrease.</p></div>
-    <div class="faq"><h3>Is this percentage calculator free?</h3><p>Yes. ToolNova's percentage calculator is free to use and does not require an account or API key.</p></div>
+
+    <div class="faq">
+      <h3>How do I calculate a percentage of a number?</h3>
+      <p>
+        Divide the percentage by 100, then multiply the result by the number.
+        For example, 20% of 150 is 30.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>How do I find what percentage one number is of another?</h3>
+      <p>
+        Divide the first number by the second number and multiply by 100.
+        For example, 25 is 20% of 125.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>How is percentage increase or decrease calculated?</h3>
+      <p>
+        Subtract the starting value from the ending value, divide by the
+        absolute starting value, and multiply by 100. A positive result
+        is an increase and a negative result is a decrease.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>Is this percentage calculator free?</h3>
+      <p>
+        Yes. ToolNova's percentage calculator is free to use and does not
+        require an account or API key.
+      </p>
+    </div>
+
     <h2>Explore more free tools</h2>
-    <div class="related"><a href="age-calculator.html">Age Calculator</a><a href="unit-converter.html">Unit Converter</a><a href="word-character-counter.html">Word Counter</a></div>
+
+    <div class="related">
+      <a href="age-calculator.html">Age Calculator</a>
+      <a href="unit-converter.html">Unit Converter</a>
+      <a href="word-character-counter.html">Word Counter</a>
+    </div>
   </article>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> ToolNova. Free tools, made simple.</span><div class="footlinks"><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></footer>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> ToolNova. Free tools, made simple.</span>
+
+    <div class="footlinks">
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
+
+const $ = (id) => document.getElementById(id);
+
+const form = $("calculatorForm");
+const kindInput = $("kind");
+const inputA = $("a");
+const inputB = $("b");
+const result = $("result");
+const error = $("error");
+
 $("year").textContent = new Date().getFullYear();
 
-function updateLabels() {
-  const kind = $("kind").value;
-  $("labelA").textContent = kind === "of" ? "Percentage (%)" : "First number (X)";
-  $("labelB").textContent = kind === "of" ? "Number (Y)" : "Second number (Y)";
-  $("a").placeholder = kind === "of" ? "e.g. 20" : "e.g. 25";
-  $("b").placeholder = kind === "of" ? "e.g. 150" : "e.g. 125";
-  $("result").classList.remove("show");
-  $("error").classList.remove("show");
-}
-$("kind").addEventListener("change", updateLabels);
-
 function formatNumber(value) {
-  return Number(value.toFixed(4)).toLocaleString("en-US", {maximumFractionDigits:4});
+  if (Object.is(value, -0)) value = 0;
+
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 4
+  }).format(Number(value.toFixed(4)));
 }
+
+function clearMessages() {
+  error.textContent = "";
+  error.classList.remove("show");
+  result.classList.remove("show");
+}
+
 function showError(message) {
-  $("error").textContent = message;
-  $("error").classList.add("show");
-  $("result").classList.remove("show");
+  error.textContent = message;
+  error.classList.add("show");
+  result.classList.remove("show");
 }
-$("run").addEventListener("click", () => {
-  const rawA = $("a").value.trim();
-  const rawB = $("b").value.trim();
-  if (rawA === "" || rawB === "") return showError("Please enter both numbers.");
-  const a = Number(rawA), b = Number(rawB), kind = $("kind").value;
-  if (!Number.isFinite(a) || !Number.isFinite(b)) return showError("Please enter valid numbers.");
-  if (kind === "is" && b === 0) return showError("The second number cannot be zero.");
-  if (kind === "change" && a === 0) return showError("The starting number (X) cannot be zero for percentage change.");
-  let value, explanation, display;
+
+function updateLabels() {
+  const kind = kindInput.value;
+
   if (kind === "of") {
-    value = a / 100 * b;
-    display = formatNumber(value);
-    explanation = `${formatNumber(a)}% of ${formatNumber(b)} is ${display}.`;
+    $("labelA").textContent = "Percentage (%)";
+    $("labelB").textContent = "Number (Y)";
+    $("hintA").textContent = "Enter the percentage value.";
+    $("hintB").textContent = "Enter the number.";
+    inputA.placeholder = "e.g. 20";
+    inputB.placeholder = "e.g. 150";
   } else if (kind === "is") {
-    value = a / b * 100;
-    display = `${formatNumber(value)}%`;
-    explanation = `${formatNumber(a)} is ${display} of ${formatNumber(b)}.`;
+    $("labelA").textContent = "First number (X)";
+    $("labelB").textContent = "Second number (Y)";
+    $("hintA").textContent = "Enter the number to compare.";
+    $("hintB").textContent = "Enter the reference number.";
+    inputA.placeholder = "e.g. 25";
+    inputB.placeholder = "e.g. 125";
   } else {
-    value = (b - a) / Math.abs(a) * 100;
-    display = `${value > 0 ? "+" : ""}${formatNumber(value)}%`;
-    explanation = value > 0 ? "This is a percentage increase." : value < 0 ? "This is a percentage decrease." : "There is no percentage change.";
+    $("labelA").textContent = "Starting value (X)";
+    $("labelB").textContent = "Ending value (Y)";
+    $("hintA").textContent = "Enter the original value.";
+    $("hintB").textContent = "Enter the new value.";
+    inputA.placeholder = "e.g. 100";
+    inputB.placeholder = "e.g. 125";
   }
-  if (!Number.isFinite(value)) return showError("The result is outside the supported number range.");
+
+  clearMessages();
+}
+
+function clearCalculator() {
+  form.reset();
+  updateLabels();
+  inputA.focus();
+}
+
+kindInput.addEventListener("change", updateLabels);
+
+$("clearButton").addEventListener("click", clearCalculator);
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  clearMessages();
+
+  const rawA = inputA.value.trim();
+  const rawB = inputB.value.trim();
+
+  if (rawA === "" || rawB === "") {
+    showError("Please enter both numbers.");
+    return;
+  }
+
+  const a = Number(rawA);
+  const b = Number(rawB);
+  const kind = kindInput.value;
+
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    showError("Please enter valid numbers.");
+    return;
+  }
+
+  if (kind === "is" && b === 0) {
+    showError("The second number cannot be zero.");
+    return;
+  }
+
+  if (kind === "change" && a === 0) {
+    showError("The starting value (X) cannot be zero for percentage change.");
+    return;
+  }
+
+  let value;
+  let display;
+  let explanation;
+
+  if (kind === "of") {
+    value = (a / 100) * b;
+
+    display = formatNumber(value);
+
+    explanation =
+      `${formatNumber(a)}% of ${formatNumber(b)} is ${display}.`;
+
+  } else if (kind === "is") {
+    value = (a / b) * 100;
+
+    display = `${formatNumber(value)}%`;
+
+    explanation =
+      `${formatNumber(a)} is ${display} of ${formatNumber(b)}.`;
+
+  } else {
+    value = ((b - a) / Math.abs(a)) * 100;
+
+    display = `${value > 0 ? "+" : ""}${formatNumber(value)}%`;
+
+    explanation =
+      value > 0
+        ? "This is a percentage increase."
+        : value < 0
+          ? "This is a percentage decrease."
+          : "There is no percentage change.";
+  }
+
+  if (!Number.isFinite(value)) {
+    showError("The result is outside the supported number range.");
+    return;
+  }
+
   $("answer").textContent = display;
   $("explanation").textContent = explanation;
-  $("error").classList.remove("show");
-  $("result").classList.add("show");
+
+  result.classList.add("show");
 });
 </script>
 </body>
