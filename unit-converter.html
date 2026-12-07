@@ -1,68 +1,509 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Online Unit Converter | ToolNova</title>
-  <meta name="description" content="Convert length, weight and temperature units online for free. Get quick, accurate results with ToolNova's simple browser-based unit converter.">
-  <link rel="canonical" href="https://toolnova-ajl.pages.dev/unit-converter.html">
+
+  <title>Free Online Unit Converter – Length, Weight & Temperature | ToolNova</title>
+  <meta name="description" content="Convert length, weight and temperature units online for free. Convert meters, kilometers, kilograms, pounds, Celsius, Fahrenheit and more with ToolNova.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2563eb">
-  <meta property="og:title" content="Free Online Unit Converter | ToolNova">
-  <meta property="og:description" content="Convert length, weight and temperature units for free in your browser.">
+  <link rel="canonical" href="https://toolnova-ajl.pages.dev/unit-converter.html">
+
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Online Unit Converter | ToolNova">
+  <meta property="og:description" content="Convert length, weight and temperature units for free with this simple browser-based unit converter.">
   <meta property="og:url" content="https://toolnova-ajl.pages.dev/unit-converter.html">
+  <meta property="og:site_name" content="ToolNova">
+
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Online Unit Converter | ToolNova">
+  <meta name="twitter:description" content="Convert length, weight and temperature units online for free with ToolNova.">
+
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"SoftwareApplication",
-    "name":"ToolNova Unit Converter",
-    "applicationCategory":"UtilitiesApplication",
-    "operatingSystem":"Any",
-    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-    "description":"A free browser-based converter for length, weight and temperature units."
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ToolNova Unit Converter",
+        "url": "https://toolnova-ajl.pages.dev/unit-converter.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "A free browser-based unit converter for length, weight and temperature measurements.",
+        "featureList": [
+          "Length unit conversion",
+          "Weight unit conversion",
+          "Temperature unit conversion",
+          "Browser-based calculations"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://toolnova-ajl.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Unit Converter",
+            "item": "https://toolnova-ajl.pages.dev/unit-converter.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which units can I convert?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can convert length units such as meters, kilometers, centimeters, millimeters, miles, feet and inches; weight units such as kilograms, grams, pounds and ounces; and temperatures in Celsius, Fahrenheit and Kelvin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the ToolNova Unit Converter free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The ToolNova Unit Converter is free to use and does not require an account or API key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my conversion values uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Conversion calculations run locally in your browser. Your entered values are not uploaded to a server by this tool."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I reverse a conversion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select the swap button between the value and unit fields to reverse the selected source and target units."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
+
   <style>
-    :root{color-scheme:light;--blue:#2563eb;--blue-dark:#1d4ed8;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc}
-    *{box-sizing:border-box}
-    body{margin:0;background:#f8fafc;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-    .topbar{background:#fff;border-bottom:1px solid var(--line)}
-    .nav{max-width:1080px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-size:22px;font-weight:800;letter-spacing:-.7px;color:var(--ink)}.brand span{color:var(--blue)}
-    .nav a.back{font-size:14px;font-weight:650}
-    main{max-width:900px;margin:0 auto;padding:54px 22px 72px}
-    .eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
-    h1{font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0 14px}
-    .intro{font-size:17px;color:var(--muted);max-width:700px;margin:0 0 28px}
-    .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 12px 35px rgba(15,23,42,.05)}
-    .field-label{display:block;font-size:14px;font-weight:700;margin:0 0 8px}
-    select,input{width:100%;height:48px;border:1px solid #cbd5e1;border-radius:10px;padding:0 13px;background:#fff;color:var(--ink);font:inherit;outline:none}
-    select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-    .value-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-top:18px}
-    .swap{height:48px;width:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--blue);font-size:22px;cursor:pointer}
-    .primary{width:100%;height:50px;margin-top:22px;border:0;border-radius:11px;background:var(--blue);color:white;font:inherit;font-weight:750;cursor:pointer}
-    .primary:hover{background:var(--blue-dark)}
-    .result{display:none;margin-top:20px;padding:18px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:13px}
-    .result.show{display:block}.result small{display:block;color:#475569;font-weight:650;margin-bottom:4px}
-    .result strong{font-size:clamp(23px,4vw,30px);overflow-wrap:anywhere}
-    .error{color:#b91c1c;font-size:14px;margin-top:12px;min-height:20px}
-    .content{margin-top:42px}.content h2{font-size:23px;letter-spacing:-.5px;margin:0 0 12px}.content p,.content li{color:#526176}
-    .formula{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:14px 0;color:#334155}
-    .related{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-    .related a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:650}
-    footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
-    @media(max-width:620px){main{padding:38px 16px 56px}.panel{padding:20px}.grid{grid-template-columns:1fr}.value-grid{grid-template-columns:1fr 44px 1fr;gap:8px}.swap{width:44px}.intro{font-size:16px}}
+    :root {
+      color-scheme: light;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, .3);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.7px;
+      color: var(--ink);
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .nav a.back {
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 22px 72px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb span {
+      margin: 0 7px;
+      color: #94a3b8;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin: 10px 0 14px;
+    }
+
+    .intro {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 0 28px;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, .05);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 48px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0 13px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+      outline: none;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+      gap: 12px;
+      align-items: end;
+      margin-top: 20px;
+    }
+
+    .swap {
+      height: 48px;
+      width: 48px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--blue);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .swap:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .helper {
+      display: flex;
+      align-items: end;
+      min-height: 48px;
+      padding-bottom: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .primary,
+    .secondary {
+      min-height: 50px;
+      border-radius: 11px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .primary {
+      flex: 1;
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .secondary {
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #334155;
+    }
+
+    .secondary:hover {
+      background: var(--soft);
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 13px;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result small {
+      display: block;
+      color: #475569;
+      font-weight: 650;
+      margin-bottom: 4px;
+    }
+
+    .result strong {
+      display: block;
+      font-size: clamp(23px, 4vw, 30px);
+      overflow-wrap: anywhere;
+    }
+
+    .error {
+      color: #b91c1c;
+      font-size: 14px;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    .content {
+      margin-top: 42px;
+    }
+
+    .content h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      margin: 30px 0 12px;
+    }
+
+    .content h2:first-child {
+      margin-top: 0;
+    }
+
+    .content p,
+    .content li {
+      color: #526176;
+    }
+
+    .content li {
+      margin-bottom: 7px;
+    }
+
+    .formula {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 17px;
+      margin: 14px 0;
+      color: #334155;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 17px;
+      margin: 12px 0;
+    }
+
+    .faq-item h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .faq-item p {
+      margin: 0;
+    }
+
+    .related {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .related a {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-weight: 650;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: #fff;
+    }
+
+    @media (max-width: 620px) {
+      main {
+        padding: 34px 16px 56px;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .value-grid {
+        grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .swap {
+        width: 42px;
+      }
+
+      .intro {
+        font-size: 16px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .secondary {
+        min-height: 46px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .swap {
+        width: 100%;
+        height: 42px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header class="topbar"><nav class="nav"><a class="brand" href="index.html">Tool<span>Nova</span></a><a class="back" href="index.html">← All tools</a></nav></header>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Tool<span>Nova</span></a>
+      <a class="back" href="index.html">← All tools</a>
+    </nav>
+  </header>
+
   <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Unit Converter</span>
+    </nav>
+
     <div class="eyebrow">Free browser-based tool</div>
-    <h1>Unit Converter</h1>
-    <p class="intro">Convert length, weight and temperature units quickly and easily. Choose a measurement type, enter a value and get your result instantly — free, with no sign-up or API keys.</p>
+
+    <h1>Free Online Unit Converter</h1>
+
+    <p class="intro">
+      Convert length, weight and temperature units quickly and easily.
+      Choose a measurement type, enter a value and get your result.
+      Free to use, with no sign-up or API keys required.
+    </p>
 
     <section class="panel" aria-label="Unit converter">
       <label class="field-label" for="kind">Measurement type</label>
@@ -71,18 +512,56 @@
         <option value="weight">Weight</option>
         <option value="temperature">Temperature</option>
       </select>
+
       <div class="value-grid">
-        <div><label class="field-label" for="value">Value</label><input id="value" type="number" step="any" inputmode="decimal" placeholder="Enter a value"></div>
-        <button class="swap" id="swap" type="button" aria-label="Swap units" title="Swap units">⇄</button>
-        <div><label class="field-label" for="from">From</label><select id="from"></select></div>
+        <div>
+          <label class="field-label" for="value">Value</label>
+          <input
+            id="value"
+            type="number"
+            step="any"
+            inputmode="decimal"
+            placeholder="Enter a value"
+            aria-describedby="inputHelp error"
+          >
+        </div>
+
+        <button
+          class="swap"
+          id="swap"
+          type="button"
+          aria-label="Swap source and target units"
+          title="Swap units"
+        >⇄</button>
+
+        <div>
+          <label class="field-label" for="from">From</label>
+          <select id="from"></select>
+        </div>
       </div>
+
       <div class="grid">
-        <div><label class="field-label" for="to">To</label><select id="to"></select></div>
-        <div style="display:flex;align-items:end;color:#64748b;font-size:13px;padding-bottom:10px">Conversions are calculated in your browser.</div>
+        <div>
+          <label class="field-label" for="to">To</label>
+          <select id="to"></select>
+        </div>
+
+        <div class="helper" id="inputHelp">
+          Calculations run locally in your browser.
+        </div>
       </div>
-      <button class="primary" id="run" type="button">Convert</button>
-      <div class="error" id="error" role="alert"></div>
-      <div class="result" id="result" aria-live="polite"><small>Converted result</small><strong id="output"></strong></div>
+
+      <div class="actions">
+        <button class="primary" id="run" type="button">Convert</button>
+        <button class="secondary" id="clear" type="button">Clear</button>
+      </div>
+
+      <div class="error" id="error" role="alert" aria-live="polite"></div>
+
+      <div class="result" id="result" aria-live="polite" aria-atomic="true">
+        <small>Converted result</small>
+        <strong id="output"></strong>
+      </div>
     </section>
 
     <section class="content">
@@ -90,17 +569,70 @@
       <ol>
         <li>Select Length, Weight or Temperature.</li>
         <li>Enter the number you want to convert.</li>
-        <li>Choose the original unit and the unit you want to convert to.</li>
-        <li>Select <strong>Convert</strong> to see the result. Use the swap button to reverse the units.</li>
+        <li>Choose the original unit and the target unit.</li>
+        <li>Select Convert to see your result.</li>
+        <li>Use the swap button to reverse the selected units.</li>
       </ol>
+
       <h2>Supported units</h2>
-      <p><strong>Length:</strong> meters, kilometers, centimeters, millimeters, miles, feet and inches.</p>
-      <p><strong>Weight:</strong> kilograms, grams, pounds and ounces.</p>
-      <p><strong>Temperature:</strong> Celsius, Fahrenheit and Kelvin.</p>
+      <p>
+        <strong>Length:</strong> Meters, kilometers, centimeters,
+        millimeters, miles, feet and inches.
+      </p>
+      <p>
+        <strong>Weight:</strong> Kilograms, grams, pounds and ounces.
+      </p>
+      <p>
+        <strong>Temperature:</strong> Celsius, Fahrenheit and Kelvin.
+      </p>
+
       <h2>Conversion formulas</h2>
-      <div class="formula"><strong>Length and weight:</strong> result = value × (source-unit factor ÷ target-unit factor).</div>
-      <div class="formula"><strong>Temperature:</strong> values are converted through Celsius before being changed to the selected temperature scale.</div>
-      <p>ToolNova processes your calculation locally in your browser. Your entered value is not uploaded to a server.</p>
+      <div class="formula">
+        <strong>Length and weight:</strong>
+        Result = Value × (Source unit factor ÷ Target unit factor).
+      </div>
+      <div class="formula">
+        <strong>Temperature:</strong>
+        Values are converted through Celsius before being changed
+        to the selected temperature scale.
+      </div>
+
+      <h2>Frequently asked questions</h2>
+
+      <div class="faq-item">
+        <h3>Which units can I convert?</h3>
+        <p>
+          You can convert length units such as meters, kilometers,
+          centimeters, millimeters, miles, feet and inches; weight units
+          such as kilograms, grams, pounds and ounces; and temperatures
+          in Celsius, Fahrenheit and Kelvin.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is the ToolNova Unit Converter free?</h3>
+        <p>
+          Yes. The ToolNova Unit Converter is free to use and does not
+          require an account or API key.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Are my conversion values uploaded?</h3>
+        <p>
+          No. Conversion calculations run locally in your browser.
+          Your entered values are not uploaded to a server by this tool.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I reverse a conversion?</h3>
+        <p>
+          Select the swap button between the value and unit fields to
+          reverse the selected source and target units.
+        </p>
+      </div>
+
       <h2>More free tools</h2>
       <div class="related">
         <a href="age-calculator.html">Age Calculator</a>
@@ -109,21 +641,55 @@
       </div>
     </section>
   </main>
-  <footer>© <span id="year"></span> ToolNova. Free online tools, made simple.</footer>
+
+  <footer>
+    © <span id="year"></span> ToolNova. Free online tools, made simple.
+  </footer>
+
   <script>
     "use strict";
+
     const options = {
       length: [
-        ["m","Meters (m)"],["km","Kilometers (km)"],["cm","Centimeters (cm)"],
-        ["mm","Millimeters (mm)"],["mi","Miles (mi)"],["ft","Feet (ft)"],["in","Inches (in)"]
+        ["m", "Meters (m)"],
+        ["km", "Kilometers (km)"],
+        ["cm", "Centimeters (cm)"],
+        ["mm", "Millimeters (mm)"],
+        ["mi", "Miles (mi)"],
+        ["ft", "Feet (ft)"],
+        ["in", "Inches (in)"]
       ],
-      weight: [["kg","Kilograms (kg)"],["g","Grams (g)"],["lb","Pounds (lb)"],["oz","Ounces (oz)"]],
-      temperature: [["C","Celsius (°C)"],["F","Fahrenheit (°F)"],["K","Kelvin (K)"]]
+      weight: [
+        ["kg", "Kilograms (kg)"],
+        ["g", "Grams (g)"],
+        ["lb", "Pounds (lb)"],
+        ["oz", "Ounces (oz)"]
+      ],
+      temperature: [
+        ["C", "Celsius (°C)"],
+        ["F", "Fahrenheit (°F)"],
+        ["K", "Kelvin (K)"]
+      ]
     };
+
     const factors = {
-      length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},
-      weight:{kg:1,g:.001,lb:.45359237,oz:.028349523125}
+      length: {
+        m: 1,
+        km: 1000,
+        cm: 0.01,
+        mm: 0.001,
+        mi: 1609.344,
+        ft: 0.3048,
+        in: 0.0254
+      },
+      weight: {
+        kg: 1,
+        g: 0.001,
+        lb: 0.45359237,
+        oz: 0.028349523125
+      }
     };
+
     const kind = document.getElementById("kind");
     const value = document.getElementById("value");
     const from = document.getElementById("from");
@@ -132,71 +698,157 @@
     const output = document.getElementById("output");
     const error = document.getElementById("error");
 
+    function clearResult() {
+      result.classList.remove("show");
+      output.textContent = "";
+      error.textContent = "";
+    }
+
     function populateUnits() {
       const previousFrom = from.value;
       const previousTo = to.value;
+
       from.replaceChildren();
       to.replaceChildren();
-      options[kind.value].forEach(([unit,label]) => {
-        from.add(new Option(label,unit));
-        to.add(new Option(label,unit));
+
+      options[kind.value].forEach(([unit, label]) => {
+        from.add(new Option(label, unit));
+        to.add(new Option(label, unit));
       });
-      from.value = options[kind.value].some(x => x[0] === previousFrom) ? previousFrom : options[kind.value][0][0];
-      to.value = options[kind.value].some(x => x[0] === previousTo) ? previousTo : options[kind.value][1][0];
+
+      const availableUnits = options[kind.value].map(item => item[0]);
+
+      from.value = availableUnits.includes(previousFrom)
+        ? previousFrom
+        : availableUnits[0];
+
+      to.value = availableUnits.includes(previousTo)
+        ? previousTo
+        : availableUnits[1];
+
       clearResult();
     }
-    function clearResult() {
-      result.classList.remove("show");
-      error.textContent = "";
-    }
-    function convertTemperature(v, source, target) {
+
+    function convertTemperature(amount, source, target) {
       let celsius;
-      if (source === "C") celsius = v;
-      else if (source === "F") celsius = (v - 32) * 5 / 9;
-      else celsius = v - 273.15;
-      if (target === "C") return celsius;
-      if (target === "F") return celsius * 9 / 5 + 32;
+
+      if (source === "C") {
+        celsius = amount;
+      } else if (source === "F") {
+        celsius = (amount - 32) * 5 / 9;
+      } else {
+        celsius = amount - 273.15;
+      }
+
+      if (target === "C") {
+        return celsius;
+      }
+
+      if (target === "F") {
+        return celsius * 9 / 5 + 32;
+      }
+
       return celsius + 273.15;
     }
+
     function formatNumber(number) {
-      if (Object.is(number,-0)) number = 0;
-      return number.toLocaleString("en-US",{maximumFractionDigits:4});
+      if (Object.is(number, -0) || Math.abs(number) < 0.0000005) {
+        number = 0;
+      }
+
+      return number.toLocaleString("en-US", {
+        maximumFractionDigits: 6
+      });
     }
+
     function convert() {
       clearResult();
-      if (value.value.trim() === "" || !Number.isFinite(Number(value.value))) {
+
+      const rawValue = value.value.trim();
+
+      if (rawValue === "" || !Number.isFinite(Number(rawValue))) {
         error.textContent = "Please enter a valid number.";
+        value.focus();
         return;
       }
-      const amount = Number(value.value);
+
+      const amount = Number(rawValue);
       let converted;
+
       if (kind.value === "temperature") {
-        converted = convertTemperature(amount,from.value,to.value);
+        let celsius;
+
+        if (from.value === "C") {
+          celsius = amount;
+        } else if (from.value === "F") {
+          celsius = (amount - 32) * 5 / 9;
+        } else {
+          celsius = amount - 273.15;
+        }
+
+        if (celsius < -273.15 - 0.0000001) {
+          error.textContent =
+            "This temperature is below absolute zero and cannot be converted.";
+          return;
+        }
+
+        converted = convertTemperature(amount, from.value, to.value);
       } else {
-        converted = amount * factors[kind.value][from.value] / factors[kind.value][to.value];
+        converted =
+          amount * factors[kind.value][from.value] /
+          factors[kind.value][to.value];
       }
+
       if (!Number.isFinite(converted)) {
-        error.textContent = "This value could not be converted. Please check your input.";
+        error.textContent =
+          "This value is too large to convert. Please enter a smaller number.";
         return;
       }
-      if (kind.value === "temperature" && to.value === "K" && converted < 0) {
-        error.textContent = "The result is below absolute zero, so it is not a valid Kelvin temperature.";
-        return;
-      }
-      output.textContent = `${formatNumber(amount)} ${from.value} = ${formatNumber(converted)} ${to.value}`;
+
+      output.textContent =
+        `${formatNumber(amount)} ${from.value} = ` +
+        `${formatNumber(converted)} ${to.value}`;
+
       result.classList.add("show");
     }
-    kind.addEventListener("change",populateUnits);
-    document.getElementById("run").addEventListener("click",convert);
-    document.getElementById("swap").addEventListener("click",() => {
+
+    kind.addEventListener("change", populateUnits);
+
+    document.getElementById("run").addEventListener("click", convert);
+
+    document.getElementById("swap").addEventListener("click", () => {
       const oldFrom = from.value;
+
       from.value = to.value;
       to.value = oldFrom;
-      if (value.value.trim() !== "") convert();
+
+      if (value.value.trim() !== "") {
+        convert();
+      } else {
+        clearResult();
+      }
     });
-    value.addEventListener("keydown",event => { if (event.key === "Enter") convert(); });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      value.value = "";
+      clearResult();
+      value.focus();
+    });
+
+    value.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        convert();
+      }
+    });
+
+    from.addEventListener("change", clearResult);
+    to.addEventListener("change", clearResult);
+
     populateUnits();
-    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
 </body>
 </html>
+```
