@@ -1,85 +1,271 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Word &amp; Character Counter — Free Online Tool | ToolNova</title>
 <meta name="description" content="Count words, characters, sentences, paragraphs and reading time instantly with ToolNova's free online Word and Character Counter. Your text stays in your browser.">
 <link rel="canonical" href="https://toolnova-ajl.pages.dev/word-character-counter.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+
 <meta property="og:type" content="website">
-<meta property="og:title" content="Word & Character Counter — ToolNova">
+<meta property="og:title" content="Word &amp; Character Counter — ToolNova">
 <meta property="og:description" content="Count words, characters, sentences, paragraphs and reading time instantly.">
 <meta property="og:url" content="https://toolnova-ajl.pages.dev/word-character-counter.html">
 <meta property="og:site_name" content="ToolNova">
+
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Word & Character Counter — ToolNova">
+<meta name="twitter:title" content="Word &amp; Character Counter — ToolNova">
 <meta name="twitter:description" content="Free online word and character counter. Your text stays in your browser.">
-<meta name="theme-color" content="#2563eb">
-<title>Word & Character Counter — Free Online Tool | ToolNova</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+
 <style>
 .page-wrap{width:min(920px,calc(100% - 40px));margin:auto;padding:42px 0 70px}
-.breadcrumb{font-size:13px;color:#64748b;margin-bottom:24px}.breadcrumb a{color:#2563eb;text-decoration:none}
-.page-heading{text-align:center;max-width:760px;margin:0 auto 30px}.page-heading h1{font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0 14px;color:#111827}.page-heading p{font-size:16px;line-height:1.7;color:#64748b}
+.breadcrumb{font-size:13px;color:#64748b;margin-bottom:24px}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.page-heading{text-align:center;max-width:760px;margin:0 auto 30px}
+.page-heading h1{font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0 14px;color:#111827}
+.page-heading p{font-size:16px;line-height:1.7;color:#64748b}
 .counter-panel{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:24px;box-shadow:0 12px 34px rgba(15,23,42,.06)}
 #textInput{display:block;width:100%;min-height:250px;resize:vertical;border:1px solid #dbe2ea;border-radius:12px;padding:16px;font:15px/1.65 "DM Sans",sans-serif;color:#111827;background:#fbfdff;outline:none}
 #textInput:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 .field label{display:block;font-weight:700;color:#1f2937;margin-bottom:10px}
 .counter-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
-.hint{font-size:13px;color:#64748b}.action-group{display:flex;gap:10px;flex-wrap:wrap}
+.hint{font-size:13px;color:#64748b}
+.action-group{display:flex;gap:10px;flex-wrap:wrap}
 .action-button,.secondary-button{border:0;border-radius:10px;padding:11px 17px;font:700 14px "DM Sans",sans-serif;cursor:pointer}
-.action-button{background:#2563eb;color:white}.secondary-button{background:#eff6ff;color:#1d4ed8}
-.action-button:hover{background:#1d4ed8}.secondary-button:hover{background:#dbeafe}
+.action-button{background:#2563eb;color:white}
+.secondary-button{background:#eff6ff;color:#1d4ed8}
+.action-button:hover{background:#1d4ed8}
+.secondary-button:hover{background:#dbeafe}
+.action-button:disabled,.secondary-button:disabled{opacity:.5;cursor:not-allowed}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .stat-card{background:#f8fafc;border:1px solid #e8edf3;border-radius:13px;padding:17px 14px;min-width:0}
-.stat-card strong{display:block;font-size:27px;line-height:1.2;color:#111827;overflow-wrap:anywhere}.stat-card span{display:block;font-size:12px;color:#64748b;font-weight:600;margin-top:6px}
+.stat-card strong{display:block;font-size:27px;line-height:1.2;color:#111827;overflow-wrap:anywhere}
+.stat-card span{display:block;font-size:12px;color:#64748b;font-weight:600;margin-top:6px}
 .reading-note{font-size:12px;color:#64748b;margin:14px 2px 0;line-height:1.6}
 .privacy-note{margin-top:22px;padding:16px 18px;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:14px;line-height:1.6}
-.content-section{margin-top:40px}.content-section h2{font-size:24px;margin:0 0 12px;color:#111827}.content-section p,.content-section li{color:#475569;line-height:1.75;font-size:15px}.content-section ul,.content-section ol{padding-left:22px}
-.faq-item{padding:16px 0;border-bottom:1px solid #e5e7eb}.faq-item h3{font-size:16px;margin:0 0 7px;color:#1f2937}.faq-item p{margin:0}
-@media(max-width:650px){.page-wrap{width:calc(100% - 28px);padding-top:28px}.counter-panel{padding:16px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card strong{font-size:24px}#textInput{min-height:220px}.counter-actions{align-items:flex-start}.action-group{width:100%}.action-group button{flex:1}}
+.content-section{margin-top:40px}
+.content-section h2{font-size:24px;margin:0 0 12px;color:#111827}
+.content-section p,.content-section li{color:#475569;line-height:1.75;font-size:15px}
+.content-section ul,.content-section ol{padding-left:22px}
+.faq-item{padding:16px 0;border-bottom:1px solid #e5e7eb}
+.faq-item h3{font-size:16px;margin:0 0 7px;color:#1f2937}
+.faq-item p{margin:0}
+.related-tools{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;font-size:14px;font-weight:700}
+.related-tools a{color:#2563eb;text-decoration:none}
+.related-tools a:hover{text-decoration:underline}
+@media(max-width:650px){
+.page-wrap{width:calc(100% - 28px);padding-top:28px}
+.counter-panel{padding:16px}
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat-card strong{font-size:24px}
+#textInput{min-height:220px}
+.counter-actions{align-items:flex-start}
+.action-group{width:100%}
+.action-group button{flex:1}
+}
 </style>
+
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ToolNova Word and Character Counter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free browser-based tool to count words, characters, sentences, paragraphs, lines and estimated reading time."}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolnova-ajl.pages.dev/"},{"@type":"ListItem","position":2,"name":"Word & Character Counter","item":"https://toolnova-ajl.pages.dev/word-character-counter.html"}]}
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"SoftwareApplication",
+      "name":"ToolNova Word and Character Counter",
+      "url":"https://toolnova-ajl.pages.dev/word-character-counter.html",
+      "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":"Any",
+      "offers":{
+        "@type":"Offer",
+        "price":"0",
+        "priceCurrency":"USD"
+      },
+      "description":"A free browser-based tool to count words, characters, sentences, paragraphs, lines and estimated reading time."
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {
+          "@type":"ListItem",
+          "position":1,
+          "name":"Home",
+          "item":"https://toolnova-ajl.pages.dev/"
+        },
+        {
+          "@type":"ListItem",
+          "position":2,
+          "name":"Text Tools",
+          "item":"https://toolnova-ajl.pages.dev/#tools"
+        },
+        {
+          "@type":"ListItem",
+          "position":3,
+          "name":"Word & Character Counter",
+          "item":"https://toolnova-ajl.pages.dev/word-character-counter.html"
+        }
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"Is this Word & Character Counter free?",
+          "acceptedAnswer":{
+            "@type":"Answer",
+            "text":"Yes. ToolNova's counter is free to use and does not require an account or API key."
+          }
+        },
+        {
+          "@type":"Question",
+          "name":"Does the counter update while I type?",
+          "acceptedAnswer":{
+            "@type":"Answer",
+            "text":"Yes. All counts update automatically whenever you type, paste or edit text."
+          }
+        },
+        {
+          "@type":"Question",
+          "name":"Is my text uploaded or saved?",
+          "acceptedAnswer":{
+            "@type":"Answer",
+            "text":"No. Counting happens locally in your browser. This page does not send your text to a ToolNova server."
+          }
+        },
+        {
+          "@type":"Question",
+          "name":"How is reading time calculated?",
+          "acceptedAnswer":{
+            "@type":"Answer",
+            "text":"Reading time is an estimate based on 200 words per minute. Actual reading speed varies."
+          }
+        }
+      ]
+    }
+  ]
+}
 </script>
 </head>
+
 <body>
+
 <header class="topbar">
-<a class="brand" href="index.html" aria-label="ToolNova home"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
-<nav><a href="index.html#tools">All tools</a><a href="index.html#image-tools">Image tools</a><a href="index.html#pdf-tools">PDF tools</a><a href="index.html#about">About</a></nav>
+<a class="brand" href="index.html" aria-label="ToolNova home">
+<span class="brand-mark">T</span>
+<span>Tool<span class="brand-blue">Nova</span></span>
+</a>
+
+<nav>
+<a href="index.html#tools">All tools</a>
+<a href="index.html#image-tools">Image tools</a>
+<a href="index.html#pdf-tools">PDF tools</a>
+<a href="index.html#about">About</a>
+</nav>
+
 <a class="header-cta" href="index.html#tools">Explore tools <span>↗</span></a>
 </header>
+
 <main class="page-wrap">
-<div class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Tools</a> / Word &amp; Character Counter</div>
+
+<div class="breadcrumb">
+<a href="index.html">Home</a> /
+<a href="index.html#tools">Text Tools</a> /
+Word &amp; Character Counter
+</div>
+
 <section class="page-heading">
 <div class="eyebrow">FREE ONLINE TEXT TOOL</div>
 <h1>Word &amp; Character Counter</h1>
 <p>Count words, characters, sentences, paragraphs and lines instantly. See estimated reading and speaking times as you type or paste your text.</p>
 </section>
+
 <section class="counter-panel" aria-label="Word and character counter">
-<div class="field"><label for="textInput">Enter or paste your text</label><textarea id="textInput" placeholder="Start typing or paste your text here..." spellcheck="true"></textarea></div>
-<div class="counter-actions"><span class="hint" id="statusText" aria-live="polite">Your counts update automatically.</span><div class="action-group"><button class="secondary-button" type="button" id="copyText">Copy text</button><button class="action-button" type="button" id="clearText">Clear text</button></div></div>
-<div class="stats-grid" aria-live="polite" aria-atomic="true">
-<div class="stat-card"><strong id="wordCount">0</strong><span>Words</span></div>
-<div class="stat-card"><strong id="charCount">0</strong><span>Characters (with spaces)</span></div>
-<div class="stat-card"><strong id="charNoSpaceCount">0</strong><span>Characters (no spaces)</span></div>
-<div class="stat-card"><strong id="sentenceCount">0</strong><span>Sentences</span></div>
-<div class="stat-card"><strong id="paragraphCount">0</strong><span>Paragraphs</span></div>
-<div class="stat-card"><strong id="lineCount">0</strong><span>Lines</span></div>
-<div class="stat-card"><strong id="readingTime">0 min</strong><span>Estimated reading time</span></div>
-<div class="stat-card"><strong id="speakingTime">0 min</strong><span>Estimated speaking time</span></div>
+
+<div class="field">
+<label for="textInput">Enter or paste your text</label>
+<textarea id="textInput" placeholder="Start typing or paste your text here..." spellcheck="true"></textarea>
 </div>
-<p class="reading-note">Reading time is estimated at 200 words per minute. Speaking time is estimated at 130 words per minute.</p>
-<div class="privacy-note">Privacy friendly: your text is counted directly in your browser and is not sent to a ToolNova server.</div>
+
+<div class="counter-actions">
+<span class="hint" id="statusText" aria-live="polite">Your counts update automatically.</span>
+
+<div class="action-group">
+<button class="secondary-button" type="button" id="copyText">Copy text</button>
+<button class="action-button" type="button" id="clearText">Clear text</button>
+</div>
+</div>
+
+<div class="stats-grid" aria-live="polite" aria-atomic="true">
+
+<div class="stat-card">
+<strong id="wordCount">0</strong>
+<span>Words</span>
+</div>
+
+<div class="stat-card">
+<strong id="charCount">0</strong>
+<span>Characters (with spaces)</span>
+</div>
+
+<div class="stat-card">
+<strong id="charNoSpaceCount">0</strong>
+<span>Characters (no spaces)</span>
+</div>
+
+<div class="stat-card">
+<strong id="sentenceCount">0</strong>
+<span>Sentences</span>
+</div>
+
+<div class="stat-card">
+<strong id="paragraphCount">0</strong>
+<span>Paragraphs</span>
+</div>
+
+<div class="stat-card">
+<strong id="lineCount">0</strong>
+<span>Lines</span>
+</div>
+
+<div class="stat-card">
+<strong id="readingTime">0 min</strong>
+<span>Estimated reading time</span>
+</div>
+
+<div class="stat-card">
+<strong id="speakingTime">0 min</strong>
+<span>Estimated speaking time</span>
+</div>
+
+</div>
+
+<p class="reading-note">
+Reading time is estimated at 200 words per minute. Speaking time is estimated at 130 words per minute.
+</p>
+
+<div class="privacy-note">
+Privacy friendly: your text is counted directly in your browser and is not sent to a ToolNova server.
+</div>
+
 </section>
+
 <section class="content-section">
 <h2>How to use the Word Counter</h2>
-<ol><li>Type your text into the box or paste it from a document.</li><li>View live word, character, sentence, paragraph and line counts.</li><li>Use Copy text to copy your text, or Clear text to start again.</li></ol>
+<ol>
+<li>Type your text into the box or paste it from a document.</li>
+<li>View live word, character, sentence, paragraph and line counts.</li>
+<li>Use Copy text to copy your text, or Clear text to start again.</li>
+</ol>
+
 <h2>What does each count mean?</h2>
 <ul>
 <li><strong>Words:</strong> Groups of text separated by spaces or line breaks.</li>
@@ -87,51 +273,219 @@
 <li><strong>Characters (no spaces):</strong> All whitespace is excluded from the character count.</li>
 <li><strong>Sentences:</strong> An estimate based on common sentence-ending punctuation: periods, question marks and exclamation marks.</li>
 <li><strong>Paragraphs:</strong> Non-empty blocks separated by one or more blank lines.</li>
+<li><strong>Lines:</strong> The number of lines in the text, including empty lines between paragraphs.</li>
 </ul>
 </section>
+
 <section class="content-section" aria-label="Frequently asked questions">
 <h2>Frequently Asked Questions</h2>
-<div class="faq-item"><h3>Is this Word &amp; Character Counter free?</h3><p>Yes. ToolNova's counter is free to use and does not require an account or API key.</p></div>
-<div class="faq-item"><h3>Does the counter update while I type?</h3><p>Yes. All counts update automatically whenever you type, paste or edit text.</p></div>
-<div class="faq-item"><h3>Is my text uploaded or saved?</h3><p>No. Counting happens locally in your browser. This page does not send your text to a ToolNova server.</p></div>
-<div class="faq-item"><h3>How is reading time calculated?</h3><p>Reading time is an estimate based on 200 words per minute. Actual reading speed varies.</p></div>
+
+<div class="faq-item">
+<h3>Is this Word &amp; Character Counter free?</h3>
+<p>Yes. ToolNova's counter is free to use and does not require an account or API key.</p>
+</div>
+
+<div class="faq-item">
+<h3>Does the counter update while I type?</h3>
+<p>Yes. All counts update automatically whenever you type, paste or edit text.</p>
+</div>
+
+<div class="faq-item">
+<h3>Is my text uploaded or saved?</h3>
+<p>No. Counting happens locally in your browser. This page does not send your text to a ToolNova server.</p>
+</div>
+
+<div class="faq-item">
+<h3>How is reading time calculated?</h3>
+<p>Reading time is an estimate based on 200 words per minute. Actual reading speed varies.</p>
+</div>
 </section>
+
+<section class="content-section">
+<h2>Explore more free text tools</h2>
+<p>Try other free browser-based tools from ToolNova to make everyday text tasks easier.</p>
+
+<div class="related-tools">
+<a href="case-converter.html">Case Converter</a>
+<a href="remove-extra-spaces.html">Remove Extra Spaces</a>
+<a href="index.html#tools">Explore all free tools</a>
+</div>
+</section>
+
 </main>
+
 <footer>
-<a class="brand footer-brand" href="index.html"><span class="brand-mark">T</span><span>Tool<span class="brand-blue">Nova</span></span></a>
+<a class="brand footer-brand" href="index.html">
+<span class="brand-mark">T</span>
+<span>Tool<span class="brand-blue">Nova</span></span>
+</a>
+
 <span>© <span id="year"></span> ToolNova. Free tools for everyday tasks.</span>
-<div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div>
+
+<div class="footer-links">
+<a href="index.html">All Tools</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+<a href="contact.html">Contact</a>
+</div>
 </footer>
+
 <script>
 "use strict";
-const textInput=document.getElementById("textInput");
-const ids={words:"wordCount",chars:"charCount",noSpaces:"charNoSpaceCount",sentences:"sentenceCount",paragraphs:"paragraphCount",lines:"lineCount",reading:"readingTime",speaking:"speakingTime"};
-const el={};Object.keys(ids).forEach(k=>el[k]=document.getElementById(ids[k]));
-document.getElementById("year").textContent=new Date().getFullYear();
-function updateCounts(){
- const value=textInput.value,trimmed=value.trim();
- const words=trimmed?(trimmed.match(/\S+/gu)||[]).length:0;
- const sentences=trimmed?(trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu)||[]).filter(x=>x.trim()).length:0;
- const paragraphs=trimmed?trimmed.split(/\n\s*\n+/u).filter(x=>x.trim()).length:0;
- const lines=value?value.split(/\r\n|\r|\n/u).length:0;
- el.words.textContent=words.toLocaleString();
- el.chars.textContent=value.length.toLocaleString();
- el.noSpaces.textContent=value.replace(/\s/gu,"").length.toLocaleString();
- el.sentences.textContent=sentences.toLocaleString();
- el.paragraphs.textContent=paragraphs.toLocaleString();
- el.lines.textContent=lines.toLocaleString();
- el.reading.textContent=words?Math.max(1,Math.ceil(words/200))+" min":"0 min";
- el.speaking.textContent=words?Math.max(1,Math.ceil(words/130))+" min":"0 min";
-}
-textInput.addEventListener("input",updateCounts);
-document.getElementById("clearText").addEventListener("click",()=>{textInput.value="";updateCounts();textInput.focus();document.getElementById("statusText").textContent="Text cleared."});
-document.getElementById("copyText").addEventListener("click",async()=>{
- const status=document.getElementById("statusText");
- if(!textInput.value){status.textContent="There is no text to copy yet.";return;}
- try{await navigator.clipboard.writeText(textInput.value);status.textContent="Text copied to clipboard.";}
- catch(e){textInput.focus();textInput.select();status.textContent="Clipboard access was blocked. Press Ctrl+C to copy the selected text.";}
-});
-updateCounts();
+
+(() => {
+  const textInput = document.getElementById("textInput");
+  const statusText = document.getElementById("statusText");
+  const copyButton = document.getElementById("copyText");
+  const clearButton = document.getElementById("clearText");
+
+  const ids = {
+    words: "wordCount",
+    chars: "charCount",
+    noSpaces: "charNoSpaceCount",
+    sentences: "sentenceCount",
+    paragraphs: "paragraphCount",
+    lines: "lineCount",
+    reading: "readingTime",
+    speaking: "speakingTime"
+  };
+
+  const el = {};
+
+  Object.keys(ids).forEach(key => {
+    el[key] = document.getElementById(ids[key]);
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  function countWords(value) {
+    const trimmed = value.trim();
+
+    if (!trimmed) return 0;
+
+    if (typeof Intl.Segmenter === "function") {
+      const segmenter = new Intl.Segmenter(undefined, {
+        granularity: "word"
+      });
+
+      let count = 0;
+
+      for (const part of segmenter.segment(trimmed)) {
+        if (part.isWordLike) count++;
+      }
+
+      return count;
+    }
+
+    return (trimmed.match(/\S+/gu) || []).length;
+  }
+
+  function countSentences(value) {
+    const trimmed = value.trim();
+
+    if (!trimmed) return 0;
+
+    if (typeof Intl.Segmenter === "function") {
+      const segmenter = new Intl.Segmenter(undefined, {
+        granularity: "sentence"
+      });
+
+      return Array.from(segmenter.segment(trimmed))
+        .filter(part => part.segment.trim()).length;
+    }
+
+    return (trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu) || [])
+      .filter(part => part.trim()).length;
+  }
+
+  function updateCounts() {
+    const value = textInput.value;
+    const trimmed = value.trim();
+
+    const words = countWords(value);
+    const sentences = countSentences(value);
+
+    const paragraphs = trimmed
+      ? trimmed.split(/\n\s*\n+/u).filter(part => part.trim()).length
+      : 0;
+
+    const lines = value
+      ? value.split(/\r\n|\r|\n/u).length
+      : 0;
+
+    const characters = Array.from(value).length;
+    const charactersWithoutSpaces =
+      Array.from(value.replace(/\s/gu, "")).length;
+
+    el.words.textContent = words.toLocaleString();
+    el.chars.textContent = characters.toLocaleString();
+    el.noSpaces.textContent = charactersWithoutSpaces.toLocaleString();
+    el.sentences.textContent = sentences.toLocaleString();
+    el.paragraphs.textContent = paragraphs.toLocaleString();
+    el.lines.textContent = lines.toLocaleString();
+
+    el.reading.textContent = words
+      ? Math.max(1, Math.ceil(words / 200)) + " min"
+      : "0 min";
+
+    el.speaking.textContent = words
+      ? Math.max(1, Math.ceil(words / 130)) + " min"
+      : "0 min";
+  }
+
+  textInput.addEventListener("input", updateCounts);
+
+  clearButton.addEventListener("click", () => {
+    textInput.value = "";
+    updateCounts();
+    textInput.focus();
+    statusText.textContent = "Text cleared.";
+  });
+
+  async function copyText() {
+    const value = textInput.value;
+
+    if (!value) {
+      statusText.textContent = "There is no text to copy yet.";
+      return;
+    }
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        statusText.textContent = "Text copied to clipboard.";
+        return;
+      }
+
+      throw new Error("Clipboard API unavailable");
+
+    } catch (error) {
+      textInput.focus();
+      textInput.select();
+
+      let copied = false;
+
+      try {
+        copied = document.execCommand("copy");
+      } catch (fallbackError) {
+        copied = false;
+      }
+
+      if (copied) {
+        statusText.textContent = "Text copied to clipboard.";
+      } else {
+        statusText.textContent =
+          "Automatic copying was blocked. Press Ctrl+C to copy the selected text.";
+      }
+    }
+  }
+
+  copyButton.addEventListener("click", copyText);
+
+  updateCounts();
+})();
 </script>
+
 </body>
 </html>
